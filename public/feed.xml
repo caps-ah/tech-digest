@@ -5,7 +5,7 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 12 Dec 2026 03:11:55 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 06:09:00 GMT</lastBuildDate>
     <item>
       <title>LangChain 1.6.0 发布：新增原生工具搜索模式</title>
       <link>https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0</link>
@@ -54,6 +54,46 @@
       <category>RAG 与智能体</category>
       <description><![CDATA[<p>提出首个评估编码智能体搜索引擎开发与优化能力的 benchmark，包含 47 个覆盖现代搜索栈的真实任务，涉及搜索管线构建优化、骨干模型训练与 RAG 系统开发，并将交互式开发与隔离评估分离。</p>
 <p><strong>为什么值得看：</strong>首个面向编码智能体构建搜索/RAG 系统的基准，任务设计对检索工程有直接参考。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv RAG</p>]]></description>
+    </item>
+    <item>
+      <title>EvidenceQuest：可复现 Web 智能体评测的确定性分级基准</title>
+      <link>https://arxiv.org/abs/2612.16826v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.16826v1</guid>
+      <pubDate>Thu, 10 Dec 2026 14:25:45 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>提出 120 个巴西葡萄牙语 Web 智能体任务基准，围绕能力隔离、评测可验证性、评分器可靠性和环境可复现性四项要求构建；数值答案采用不含 LLM 判官的类型化确定性评分器，在 300 条人工审核样本上达成 99.0% 一致率。</p>
+<p><strong>为什么值得看：</strong>直接对应智能体评测与可观测性环节，其确定性评分与人工审核一致率数据在同批评测类候选中证据最扎实，明显优于仅提出新任务或数据集的条目。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent</p>]]></description>
+    </item>
+    <item>
+      <title>在 Datasette 中运行 Qwen 等本地 LLM 分析数据并构建应用</title>
+      <link>https://simonwillison.net/2026/Dec/9/running-local-llms/</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/9/running-local-llms/</guid>
+      <pubDate>Wed, 09 Dec 2026 23:56:27 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>介绍新插件 datasette-llama-server，通过 llama.cpp 的 llama-server 子进程提供本地模型，经 Datasette Agent 调用；演示 Qwen 3.5 4B 与 Qwen 4 35B-A3B 进行数据探索、问答并构建自定义仪表盘，可完全离线运行。</p>
+<p><strong>为什么值得看：</strong>对应工具调用与本地推理部署环节，给出具体插件名与模型规格可复现；但偏单机 Demo、缺少评测数据，弱于有实验依据的评测与检索候选。</p>
+<p><strong>评分：</strong>6/10 ｜ <strong>来源：</strong>Simon Willison</p>]]></description>
+    </item>
+    <item>
+      <title>DP-RAG：RAG 文档供应链的双库投毒攻击</title>
+      <link>https://arxiv.org/abs/2612.15364v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.15364v1</guid>
+      <pubDate>Wed, 09 Dec 2026 17:44:29 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>指出 RAG 文档供应链的安全漏洞，提出可复现框架 DP-RAG，通过维护并行的干净与投毒向量库，在黑盒条件下系统性隔离供应链投毒影响，批评现有研究依赖二元指标或不现实权限假设。摘要截断，未见具体攻击成功率数据。</p>
+<p><strong>为什么值得看：</strong>直接对应 RAG 检索管道的安全与线上监控环节，双库对照是清晰的实验设计；虽有可复现框架但摘要缺具体指标，故略低于有量化数据的评测类候选。</p>
+<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>arXiv RAG</p>]]></description>
+    </item>
+    <item>
+      <title>SpreadRAG：以证据分散度作为多证据检索的难度轴</title>
+      <link>https://arxiv.org/abs/2612.14861v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.14861v1</guid>
+      <pubDate>Wed, 09 Dec 2026 12:07:57 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>指出单向量稠密检索器在所需证据分散于嵌入空间不同区域时难以在 top-K 预算内召回互补段落，提出用证据分散度（包住金标段落嵌入的球面最小角半径）量化难度，并发现跨多跳基准 Recall@K 随分散度上升而下降；同时指出现有基准高分散场景覆盖稀疏。</p>
+<p><strong>为什么值得看：</strong>直接量化了稠密检索在多跳场景失效的根本原因并给出可计算的难度指标，对检索策略与基准设计均有直接工程价值，实验结论清晰度在本批检索类候选中领先。</p>
 <p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv RAG</p>]]></description>
     </item>
   </channel>

@@ -1,4 +1,18 @@
 {
+  "https://arxiv.org/abs/2612.14742v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.14857v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.14861v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.14920v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.14996v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.15075v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.15364v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.16054v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.16462v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.16525v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.16579v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.16607v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.16751v1": "2026-12-12T06:09:00.457143+00:00",
+  "https://arxiv.org/abs/2612.16826v1": "2026-12-12T06:09:00.457143+00:00",
   "https://arxiv.org/abs/2612.16954v1": "2026-12-12T03:11:55.607700+00:00",
   "https://arxiv.org/abs/2612.16984v1": "2026-12-12T03:11:55.607700+00:00",
   "https://arxiv.org/abs/2612.17067v1": "2026-12-12T03:11:55.607700+00:00",
@@ -8,6 +22,7 @@
   "https://arxiv.org/abs/2612.17228v1": "2026-12-12T03:11:55.607700+00:00",
   "https://arxiv.org/abs/2612.17241v1": "2026-12-12T03:11:55.607700+00:00",
   "https://arxiv.org/abs/2612.17347v1": "2026-12-12T03:11:55.607700+00:00",
+  "https://blog.nginx.org/blog/i-asked-my-agent-for-a-kubernetes-cluster-it-built-me-buubernetes-complete-with-nginx-gateway-fabric-your-agent-can-do-it-to": "2026-12-12T06:09:00.457143+00:00",
   "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0": "2026-12-12T03:11:55.607700+00:00",
   "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.1": "2026-12-12T03:11:55.607700+00:00",
   "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.4": "2026-12-12T03:11:55.607700+00:00",
@@ -21,6 +36,9 @@
   "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.5.1": "2026-12-12T03:11:55.607700+00:00",
   "https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.16": "2026-12-12T03:11:55.607700+00:00",
   "https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.17": "2026-12-12T03:11:55.607700+00:00",
+  "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up": "2026-12-12T06:09:00.457143+00:00",
   "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/": "2026-12-12T03:11:55.607700+00:00",
-  "https://simonwillison.net/2026/Dec/11/datasette-graphql/": "2026-12-12T03:11:55.607700+00:00"
+  "https://simonwillison.net/2026/Dec/11/datasette-graphql/": "2026-12-12T03:11:55.607700+00:00",
+  "https://simonwillison.net/2026/Dec/9/datasette-llama-server-mac/": "2026-12-12T06:09:00.457143+00:00",
+  "https://simonwillison.net/2026/Dec/9/running-local-llms/": "2026-12-12T06:09:00.457143+00:00"
 }
