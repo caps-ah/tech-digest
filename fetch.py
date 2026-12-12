@@ -6,6 +6,7 @@ import calendar
 import html
 from html.parser import HTMLParser
 import logging
+import math
 import re
 import time
 from datetime import datetime, timedelta, timezone
@@ -120,6 +121,20 @@ def _resolve_positive_int(value: Any, default: int, field_name: str) -> int:
     return parsed
 
 
+def _resolve_positive_float(value: Any, default: float, field_name: str) -> float:
+    if value is None:
+        return float(default)
+    if isinstance(value, bool):
+        raise ValueError(f"{field_name} 必须为正数，当前值: {value!r}")
+    try:
+        parsed = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{field_name} 必须为正数，当前值: {value!r}") from exc
+    if not math.isfinite(parsed) or parsed <= 0:
+        raise ValueError(f"{field_name} 必须为正数，当前值: {value!r}")
+    return parsed
+
+
 def _classify_request_error(exc: requests.RequestException) -> str:
     if isinstance(exc, requests.Timeout):
         return f"超时 ({exc})"
@@ -144,6 +159,11 @@ def fetch_source(
         default=max_per_source if max_per_source is not None else DEFAULT_MAX_PER_SOURCE,
         field_name=f"source[{name}].max_per_source",
     )
+    timeout_seconds = _resolve_positive_float(
+        source_cfg.get("timeout_seconds"),
+        default=REQUEST_TIMEOUT_SECONDS,
+        field_name=f"source[{name}].timeout_seconds",
+    )
     fetch_time = now or datetime.now(timezone.utc)
     cutoff = fetch_time - timedelta(hours=lookback_hours)
 
@@ -156,7 +176,7 @@ def fetch_source(
 
     for attempt in range(FETCH_MAX_RETRIES + 1):
         try:
-            resp = requests.get(url, headers=headers, timeout=REQUEST_TIMEOUT_SECONDS)
+            resp = requests.get(url, headers=headers, timeout=timeout_seconds)
             if resp.status_code in RETRYABLE_STATUS_CODES and attempt < FETCH_MAX_RETRIES:
                 logger.warning(
                     "抓取源 [%s] 返回 HTTP %d，%.1fs 后重试 (%d/%d)",

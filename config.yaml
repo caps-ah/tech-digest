@@ -116,6 +116,7 @@ topics:
 
       - name: "Hacker News (RAG & Agent)"
         url: "https://hnrss.org/newest?q=RAG+OR+agent+OR+MCP+OR+rerank&points=50"
+        timeout_seconds: 30
 
   # --- 示例 Topic 1（按需取消注释启用）---
   # - name: "大模型推理与部署优化"

@@ -18,3 +18,4 @@
 - 2026-12-12｜投递方案：RSS 阅读器 + RSS-to-Email 服务（首选 Blogtrottr 每日汇总）订阅线上 feed；tech-digest 不含邮件逻辑，不持有邮箱密码｜保持项目单一职责｜用户
 - 2026-12-12｜娱乐和国内热点另开新项目，不混入本项目｜信号与噪音隔离｜用户
 - 2026-12-12｜feed 条目的 pubDate 改为首次写入 feed 的时间，原文发布日期写进 description｜RSS-to-Email 服务可能把发布时间早于上次检查的条目当作旧条目跳过，导致漏发；retention_days 随之改为从首次收录起算｜Claude 提出，Gemini 设计
+- 2026-12-12｜抓取超时按源通过 timeout_seconds 可配置（默认 15s，仅 HN 设为 30s）｜hnrss.org 偶发慢响应，但其他故障源仍应保持 15s 快速失败，不拉长整体运行时间｜用户与 Gemini

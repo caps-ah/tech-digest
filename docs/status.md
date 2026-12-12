@@ -5,7 +5,7 @@
 Feed 地址：https://caps-ah.github.io/tech-digest/feed.xml
 
 ## 已完成
-- 9 个源，单源上限，72 小时窗口，批内相对评分，局部降级，provider 可选（Gemini / MiMo），运行汇总表，11 项离线测试
+- 9 个源，单源上限，72 小时窗口，批内相对评分，局部降级，provider 可选（Gemini / MiMo），运行汇总表，单源超时可配置（默认 15s，HN 30s），13 项离线测试
 - 云端 MiMo 模型由 secret MIMO_TOKEN_PLAN_SETTING 内的 model 字段决定（工作流未传 MIMO_MODEL；由日志中的 mimo-v2.6-flash 推断）
 
 ## 下一步
@@ -13,10 +13,9 @@ Feed 地址：https://caps-ah.github.io/tech-digest/feed.xml
 2. 选择并配置 RSS-to-Email（首选 Blogtrottr 每日汇总，时间设在北京时间 08:00 之后），观察三点：
    a) 首封邮件是否完整显示中文摘要、评分、来源；
    b) 次日是否重复发送仍在 feed 里的旧条目；
-   c) pubDate 较早的新条目是否仍被投递。
-3. HN 源超时做成每个源可配置（30 秒）
-4. 观察几天后再决定：min_score 是否提到 7；两个 arXiv 源是否共享入选上限
-5. 阶段二（深读）、阶段三（信息源体检）、Gemini 联网检索线：均未开始
+   c) 原文发布较早、新收录进 feed 的条目是否正常投递。
+3. 观察几天后再决定：min_score 是否提到 7；两个 arXiv 源是否共享入选上限
+4. 阶段二（深读）、阶段三（信息源体检）、Gemini 联网检索线：均未开始
 
 ## 已知问题
 - 评分依据只有标题和摘要，有 6 分边缘内容混入

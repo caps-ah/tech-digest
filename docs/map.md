@@ -14,7 +14,7 @@
 ## 模块职责与关键函数
 - `models.py`：跨阶段契约 `Item`（抓取项，`id == link`）、`DigestItem`（入选简报项）、`SourceFetchStat`（单源 raw/window/matched/capped/candidate/selected 与错误归因）。
 - `fetch.py`：
-  - `fetch_source`：15s 超时，对 `502/503/504` 及超时/连接异常退避 2s 重试 1 次；非 200 或解析 0 条记失败；HTML 清洗并截断 600 字；按 `lookback_hours`、词边界 `keyword_matches`（ASCII 用 `(?<!\w)...(?!\w)`，非 ASCII 用子串）过滤后，**先按单源时间倒序截断 `max_per_source`**。
+  - `fetch_source`：默认 15s 超时（支持每源 `timeout_seconds` 覆盖并拒绝非正数），对 `502/503/504` 及超时/连接异常退避 2s 重试 1 次；非 200 或解析 0 条记失败；HTML 清洗并截断 600 字；按 `lookback_hours`、词边界 `keyword_matches`（ASCII 用 `(?<!\w)...(?!\w)`，非 ASCII 用子串）过滤后，**先按单源时间倒序截断 `max_per_source`**。
   - `fetch_topic_items`：相邻 `arxiv.org` 请求间隔 ≥3s；跨源按 `link` 去重（留更新者），最后时间倒序截断 `max_candidates_per_topic`。
 - `state.py`：`SeenState` 管理 `{link: utc_iso}` 字典；`save` 用同目录临时文件 + `os.replace` 原子写；`prune` 同时清理超期与非法时间戳条目；所有送入筛选的未读候选（含未入选）均会被 `mark_seen`。
 - `filter_llm.py`：
@@ -22,13 +22,13 @@
   - `_call_gemini_batch`（`google-genai`，`response_mime_type="application/json"` + `types.Schema` 数组）与 `_call_openai_compat_batch`（`requests.post` `/chat/completions`，`timeout=180s`，`max_completion_tokens=8192`，`response_format={"type":"json_object"}`）；均不开工具。
   - `_convert_batch_llm_results` 校验返回 `id` 集合，遗漏或未知 `id` 记 `WARNING`；剔除 `< min_score` 后，由 `select_with_source_cap` 按 `max_selected_per_source` 截断（不低分补满）。
 - `feed.py`：`write_feed` 用 `ElementTree` 读旧 `existing_path`（`--dry-run` 仍读正式 `public/feed.xml` 做合并预览但写到 `out_feed.xml`），按 `guid` 去重；新条目以首次写入时间作为 `pubDate`（同批按分数降序依次减 1 秒），原文发布日期（`YYYY-MM-DD`）写入 `<description>`；合并时保留旧条目原 `pubDate`，`retention_days` 自首次收录起算；剔除非法 XML 控制字符，`<description>` 用 CDATA 并转义 `]]>`；临时文件 + `os.replace` 原子写。
-- `test_digest.py`：`unittest` 离线测试（11 项），mock `requests.get` 与 `_call_openai_compat_batch`，并测试 `feed.write_feed`。
+- `test_digest.py`：`unittest` 离线测试（13 项），mock `requests.get` 与 `_call_openai_compat_batch`，并测试 `feed.write_feed`。
 
 ## 配置与环境变量流向
 - `config.yaml`：
   - `settings`：`lookback_hours`(72)、`max_candidates_per_topic`(60)、`max_per_source`(8) → `main.py` → `fetch.py`。
   - `feed`：`title`/`description`/`link`/`output_path`/`retention_days`(14) → `main.py` → `feed.py`。
-  - `topics[]`：`name`/`max_items`/`min_score`/`max_selected_per_source`(默认 2)/`profile`/`fallback_keywords`/`sources[]`（每源可选 `must_match`、`max_per_source`）→ `fetch.py` / `filter_llm.py`。
+  - `topics[]`：`name`/`max_items`/`min_score`/`max_selected_per_source`(默认 2)/`profile`/`fallback_keywords`/`sources[]`（每源可选 `must_match`、`max_per_source`、`timeout_seconds`）→ `fetch.py` / `filter_llm.py`。
 - 环境变量（全部仅在 `filter_llm.py` 读取，不落盘、不打印密钥）：
   - `LLM_PROVIDER`（`gemini` / `mimo`，未设时优先 `GEMINI_API_KEY`，否则回退 MiMo）
   - Gemini：`GEMINI_API_KEY`、`GEMINI_MODEL`（默认 `gemini-3.8-flash`）

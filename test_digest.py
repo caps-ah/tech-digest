@@ -107,6 +107,39 @@ class TestFetchLayer(unittest.TestCase):
                 lookback_hours=72,
             )
 
+    def test_per_source_timeout_seconds_default_and_override(self) -> None:
+        now = datetime(2026, 12, 12, 12, 0, tzinfo=timezone.utc)
+        rss = _make_rss_bytes([("Item1", "https://ex/1", "rag", now - timedelta(hours=1))])
+        seen_timeouts: list[float] = []
+
+        def fake_get(url: str, **kwargs: object) -> MagicMock:
+            seen_timeouts.append(float(kwargs["timeout"]))  # type: ignore[arg-type]
+            return _fake_response(200, rss)
+
+        with patch("fetch.requests.get", side_effect=fake_get):
+            fetch.fetch_source({"name": "DefaultSrc", "url": "https://ex/default"}, 72, now=now)
+            fetch.fetch_source(
+                {"name": "SlowSrc", "url": "https://ex/slow", "timeout_seconds": 30},
+                72,
+                now=now,
+            )
+            fetch.fetch_source(
+                {"name": "FloatSrc", "url": "https://ex/float", "timeout_seconds": 2.5},
+                72,
+                now=now,
+            )
+
+        self.assertEqual(seen_timeouts, [15.0, 30.0, 2.5])
+
+    def test_invalid_timeout_seconds_raises(self) -> None:
+        for bad_val in (0, -5, True, False, "abc", float("nan"), float("inf")):
+            with self.subTest(timeout_seconds=bad_val):
+                with self.assertRaises(ValueError):
+                    fetch.fetch_source(
+                        {"name": "BadTimeout", "url": "https://ex/bad", "timeout_seconds": bad_val},
+                        lookback_hours=72,
+                    )
+
     def test_fetch_failure_reasons(self) -> None:
         now = datetime(2026, 12, 12, 12, 0, tzinfo=timezone.utc)
 
