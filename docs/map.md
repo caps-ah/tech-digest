@@ -22,7 +22,7 @@
   - `_call_gemini_batch`（`google-genai`，`response_mime_type="application/json"` + `types.Schema` 数组）与 `_call_openai_compat_batch`（`requests.post` `/chat/completions`，`timeout=180s`，`max_completion_tokens=8192`，`response_format={"type":"json_object"}`）；均不开工具。
   - `_convert_batch_llm_results` 校验返回 `id` 集合，遗漏或未知 `id` 记 `WARNING`；剔除 `< min_score` 后，由 `select_with_source_cap` 按 `max_selected_per_source` 截断（不低分补满）。
 - `feed.py`：`write_feed` 用 `ElementTree` 读旧 `existing_path`（`--dry-run` 仍读正式 `public/feed.xml` 做合并预览但写到 `out_feed.xml`），按 `guid` 去重；新条目以首次写入时间作为 `pubDate`（同批按分数降序依次减 1 秒），原文发布日期（`YYYY-MM-DD`）写入 `<description>`；合并时保留旧条目原 `pubDate`，`retention_days` 自首次收录起算；剔除非法 XML 控制字符，`<description>` 用 CDATA 并转义 `]]>`；临时文件 + `os.replace` 原子写。
-- `test_digest.py`：`unittest` 离线测试（13 项），mock `requests.get` 与 `_call_openai_compat_batch`，并测试 `feed.write_feed`。
+- `test_digest.py`：`unittest` 离线测试（13 项），分 `TestFetchLayer` / `TestFilterLayer` / `TestFeedLayer` 三类，mock `requests.get` 与 `_call_openai_compat_batch`；复用顶层辅助函数 `_make_rss_bytes`（拼装最小 RSS 2.0 字节流）和 `_fake_response`（构造 mock 响应对象）。
 
 ## 配置与环境变量流向
 - `config.yaml`：
