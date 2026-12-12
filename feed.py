@@ -43,19 +43,23 @@ def _escape_cdata(text: str) -> str:
     return cleaned.replace("]]>", "]]]]><![CDATA[>")
 
 
+def _to_utc(dt: datetime) -> datetime:
+    return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
 def _format_rfc822(dt: datetime) -> str:
-    utc_dt = dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
-    return format_datetime(utc_dt, usegmt=True)
+    return format_datetime(_to_utc(dt), usegmt=True)
 
 
 def _render_description_html(item: DigestItem) -> str:
     summary = html.escape(_clean_xml_text(item.summary))
     why = html.escape(_clean_xml_text(item.why))
     source = html.escape(_clean_xml_text(item.source_name))
+    orig_date = _to_utc(item.published).strftime("%Y-%m-%d")
     return (
         f"<p>{summary}</p>\n"
         f"<p><strong>为什么值得看：</strong>{why}</p>\n"
-        f"<p><strong>评分：</strong>{item.score}/10 ｜ <strong>来源：</strong>{source}</p>"
+        f"<p><strong>评分：</strong>{item.score}/10 ｜ <strong>来源：</strong>{source} ｜ <strong>原文发布：</strong>{orig_date}</p>"
     )
 
 
@@ -176,14 +180,19 @@ def write_feed(
         if rec.pub_dt >= cutoff:
             merged[rec.guid] = rec
 
-    for item in new_items:
-        pub_dt = (
-            item.published.astimezone(timezone.utc)
-            if item.published.tzinfo
-            else item.published.replace(tzinfo=timezone.utc)
-        )
-        if pub_dt < cutoff:
-            continue
+    ordered_new = sorted(
+        new_items,
+        key=lambda item: (item.score, _to_utc(item.published)),
+        reverse=True,
+    )
+    new_offset = 0
+    for item in ordered_new:
+        existing = merged.get(item.link)
+        if existing is not None:
+            pub_dt = existing.pub_dt
+        else:
+            pub_dt = build_time - timedelta(seconds=new_offset)
+            new_offset += 1
         merged[item.link] = _FeedRecord(
             title=item.title_zh,
             link=item.link,

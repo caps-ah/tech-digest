@@ -17,3 +17,4 @@
 - 2026-12-12｜不使用 TrendRadar 作为投递层｜源码调研（commit c4dd606）：邮件模板不渲染 RSS 的 description，中文摘要和评分会丢失；RSS 只做当日内去重，Actions 默认不持久化状态；需每 7 天手动签到，否则定时任务被禁用；不能按源关闭 AI 筛选｜Gemini 调研，用户决定
 - 2026-12-12｜投递方案：RSS 阅读器 + RSS-to-Email 服务（首选 Blogtrottr 每日汇总）订阅线上 feed；tech-digest 不含邮件逻辑，不持有邮箱密码｜保持项目单一职责｜用户
 - 2026-12-12｜娱乐和国内热点另开新项目，不混入本项目｜信号与噪音隔离｜用户
+- 2026-12-12｜feed 条目的 pubDate 改为首次写入 feed 的时间，原文发布日期写进 description｜RSS-to-Email 服务可能把发布时间早于上次检查的条目当作旧条目跳过，导致漏发；retention_days 随之改为从首次收录起算｜Claude 提出，Gemini 设计

@@ -3,16 +3,20 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-from email.utils import format_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 import os
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
 
+import feedparser
 import requests
 
+import feed
 import fetch
 import filter_llm
-from models import Item
+from models import DigestItem, Item
 
 
 def _make_rss_bytes(entries: list[tuple[str, str, str, datetime]]) -> bytes:
@@ -298,6 +302,117 @@ class TestFilterLayer(unittest.TestCase):
 
         with patch.dict(os.environ, {"LLM_PROVIDER": "gemini"}, clear=True):
             self.assertIsNone(filter_llm.resolve_llm_provider())
+
+
+class TestFeedLayer(unittest.TestCase):
+    def _feed_cfg(self, retention_days: int = 14) -> dict[str, object]:
+        return {
+            "title": "Test Digest",
+            "description": "Test",
+            "link": "https://example.com/",
+            "retention_days": retention_days,
+        }
+
+    def _make_digest(
+        self,
+        slug: str,
+        score: int,
+        published: datetime,
+        title_zh: str | None = None,
+    ) -> DigestItem:
+        link = f"https://example.com/{slug}"
+        return DigestItem(
+            id=link,
+            title_zh=title_zh or f"标题-{slug}",
+            link=link,
+            summary=f"摘要-{slug}",
+            why=f"检索环节-{slug}",
+            score=score,
+            published=published,
+            source_name="arXiv RAG",
+            topic="RAG 与智能体",
+        )
+
+    def test_new_item_uses_build_time_and_includes_orig_date(self) -> None:
+        """a) New item pubDate equals build_time (not original publish time) and description includes 原文发布：YYYY-MM-DD."""
+        orig_pub = datetime(2026, 12, 9, 15, 30, 0, tzinfo=timezone.utc)
+        build_time = datetime(2026, 12, 12, 8, 0, 0, tzinfo=timezone.utc)
+        item = self._make_digest("new-1", score=8, published=orig_pub)
+
+        with tempfile.TemporaryDirectory() as td:
+            out_path = Path(td) / "feed.xml"
+            total = feed.write_feed([item], self._feed_cfg(), out_path, now=build_time)
+            self.assertEqual(total, 1)
+
+            parsed = feedparser.parse(out_path.read_bytes())
+            self.assertFalse(parsed.bozo)
+            self.assertEqual(len(parsed.entries), 1)
+            entry = parsed.entries[0]
+            self.assertEqual(parsedate_to_datetime(entry.published), build_time)
+            self.assertIn("<strong>原文发布：</strong>2026-12-09", entry.summary)
+            self.assertIn("原文发布：2026-12-09", fetch.strip_html(entry.summary))
+
+    def test_merge_preserves_existing_pubdate(self) -> None:
+        """b) Merging an already-existing guid preserves its original feed pubDate."""
+        orig_pub = datetime(2026, 12, 9, 10, 0, 0, tzinfo=timezone.utc)
+        first_write = datetime(2026, 12, 10, 8, 0, 0, tzinfo=timezone.utc)
+        second_write = datetime(2026, 12, 12, 8, 0, 0, tzinfo=timezone.utc)
+        item = self._make_digest("same-guid", score=8, published=orig_pub)
+
+        with tempfile.TemporaryDirectory() as td:
+            out_path = Path(td) / "feed.xml"
+            feed.write_feed([item], self._feed_cfg(), out_path, now=first_write)
+            feed.write_feed([item], self._feed_cfg(), out_path, now=second_write)
+
+            parsed = feedparser.parse(out_path.read_bytes())
+            self.assertFalse(parsed.bozo)
+            self.assertEqual(len(parsed.entries), 1)
+            self.assertEqual(parsedate_to_datetime(parsed.entries[0].published), first_write)
+
+    def test_retention_days_prunes_old_entries(self) -> None:
+        """c) Entries older than retention_days since first inclusion are pruned."""
+        day0 = datetime(2026, 11, 20, 8, 0, 0, tzinfo=timezone.utc)
+        day15 = day0 + timedelta(days=15)
+        old_item = self._make_digest("old-1", score=7, published=day0 - timedelta(days=1))
+        fresh_item = self._make_digest("fresh-1", score=8, published=day15 - timedelta(days=2))
+
+        with tempfile.TemporaryDirectory() as td:
+            out_path = Path(td) / "feed.xml"
+            feed.write_feed([old_item], self._feed_cfg(retention_days=14), out_path, now=day0)
+            total = feed.write_feed([fresh_item], self._feed_cfg(retention_days=14), out_path, now=day15)
+            self.assertEqual(total, 1)
+
+            parsed = feedparser.parse(out_path.read_bytes())
+            self.assertFalse(parsed.bozo)
+            self.assertEqual([e.link for e in parsed.entries], [fresh_item.link])
+
+    def test_batch_new_items_pubdate_decreases_by_score(self) -> None:
+        """d) Multiple new items in one batch get pubDate strictly decreasing by score (1s step)."""
+        orig_pub = datetime(2026, 12, 10, 12, 0, 0, tzinfo=timezone.utc)
+        build_time = datetime(2026, 12, 12, 8, 0, 10, tzinfo=timezone.utc)
+        # Intentionally pass unsorted scores to verify feed.py sorts by score desc
+        items = [
+            self._make_digest("score-6", score=6, published=orig_pub, title_zh="S6"),
+            self._make_digest("score-9", score=9, published=orig_pub, title_zh="S9"),
+            self._make_digest("score-7", score=7, published=orig_pub, title_zh="S7"),
+        ]
+
+        with tempfile.TemporaryDirectory() as td:
+            out_path = Path(td) / "feed.xml"
+            feed.write_feed(items, self._feed_cfg(), out_path, now=build_time)
+
+            parsed = feedparser.parse(out_path.read_bytes())
+            self.assertFalse(parsed.bozo)
+            self.assertEqual([e.title for e in parsed.entries], ["S9", "S7", "S6"])
+            pub_times = [parsedate_to_datetime(e.published) for e in parsed.entries]
+            self.assertEqual(
+                pub_times,
+                [
+                    build_time,
+                    build_time - timedelta(seconds=1),
+                    build_time - timedelta(seconds=2),
+                ],
+            )
 
 
 if __name__ == "__main__":

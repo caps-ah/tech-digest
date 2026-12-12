@@ -5,7 +5,7 @@
 Feed 地址：https://caps-ah.github.io/tech-digest/feed.xml
 
 ## 已完成
-- 9 个源，单源上限，72 小时窗口，批内相对评分，局部降级，provider 可选（Gemini / MiMo），运行汇总表，7 项离线测试
+- 9 个源，单源上限，72 小时窗口，批内相对评分，局部降级，provider 可选（Gemini / MiMo），运行汇总表，11 项离线测试
 - 云端 MiMo 模型由 secret MIMO_TOKEN_PLAN_SETTING 内的 model 字段决定（工作流未传 MIMO_MODEL；由日志中的 mimo-v2.6-flash 推断）
 
 ## 下一步
@@ -21,7 +21,7 @@ Feed 地址：https://caps-ah.github.io/tech-digest/feed.xml
 ## 已知问题
 - 评分依据只有标题和摘要，有 6 分边缘内容混入
 - 生产代码约 1500 行（filter_llm.py 663 行），已是最初"几百行"预期的约 3 倍；主要增量来自批内降级、双 provider、MiMo 配置的多格式解析。不要继续膨胀，新增功能前先考虑精简。
-- pubDate 目前是原文发布时间，可能被 RSS-to-Email 服务当成旧条目跳过（待上述观察 c 验证，或先改方案）
+- pubDate 已改为首次写入时间，待 RSS-to-Email 实际投递验证
 
 ## 待用户处理
 - 撤销此前创建的 GitHub Token，并检查是否有其他新增 Token
