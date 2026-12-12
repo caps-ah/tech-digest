@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>个人前沿信息简报</title>
+    <link>https://caps-ah.github.io/tech-digest/</link>
+    <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 12 Dec 2026 03:11:55 GMT</lastBuildDate>
+    <item>
+      <title>LangChain 1.6.0 发布：新增原生工具搜索模式</title>
+      <link>https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0</link>
+      <guid isPermaLink="true">https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0</guid>
+      <pubDate>Thu, 10 Dec 2026 21:20:08 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>新增多项工具搜索能力：原生 tool search 模式、ToolSearchMiddleware 按用户搜索工具、embedding retriever 用于工具检索、search-only 与 dispatch loading，以及客户端工具搜索中间件。这是一套面向大规模工具集的检索式工具选择方案。</p>
+<p><strong>为什么值得看：</strong>工具检索/搜索是 Agent 工具调用规模化的关键工程机制，且涉及检索器设计，高度契合关注点。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>LangChain Releases</p>]]></description>
+    </item>
+    <item>
+      <title>AgentOpt v0.2：面向 LLM Agent 系统的多目标客户端优化</title>
+      <link>https://arxiv.org/abs/2612.17228v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.17228v1</guid>
+      <pubDate>Thu, 10 Dec 2026 18:12:47 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>框架无关的软件包，用于评估与选择 LLM agent 配置，追踪模型用量、成本与延迟；v0.2 在 v0.1 单目标搜索基础上新增任务质量与部署成本的 Pareto 推荐，核心算法为 Cost-Coupled G（搜索）。</p>
+<p><strong>为什么值得看：</strong>直接针对多智能体/多角色配置的成本-质量权衡与可观测性，具备工程落地价值。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent</p>]]></description>
+    </item>
+    <item>
+      <title>ASSAY：在 Agent 失败处测试 Harness 编辑</title>
+      <link>https://arxiv.org/abs/2612.17171v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.17171v1</guid>
+      <pubDate>Thu, 10 Dec 2026 17:37:56 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>针对自动 harness 演化中轨迹结果既无法定位失败步骤、也无法验证编辑有效的缺陷，提出 ASSAY，将每个候选编辑视为对结果的假设并进行检验，用于改进围绕冻结模型的提示、工具、记忆与控制逻辑。</p>
+<p><strong>为什么值得看：</strong>涉及 Agent 评测归因与 harness 迭代验证方法，契合错误归因与可观测性关注点。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent</p>]]></description>
+    </item>
+    <item>
+      <title>RoMem：面向多智能体系统的角色自有记忆与协作轨迹</title>
+      <link>https://arxiv.org/abs/2612.17124v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.17124v1</guid>
+      <pubDate>Thu, 10 Dec 2026 17:09:35 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>指出多智能体协作经验由 agent 自有的结构化记录构成，这些记录通过通信、交接、反馈与依赖相连，与任务级/episode 级历史组织方式存在结构性错配，提出对齐该结构的角色自有记忆框架 RoMem。</p>
+<p><strong>为什么值得看：</strong>直接针对多智能体记忆系统的设计错配问题，契合记忆与协作机制关注点。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent</p>]]></description>
+    </item>
+    <item>
+      <title>Search-Engine Bench：编码智能体能否构建搜索引擎</title>
+      <link>https://arxiv.org/abs/2612.16984v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.16984v1</guid>
+      <pubDate>Thu, 10 Dec 2026 15:59:56 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>提出首个评估编码智能体搜索引擎开发与优化能力的 benchmark，包含 47 个覆盖现代搜索栈的真实任务，涉及搜索管线构建优化、骨干模型训练与 RAG 系统开发，并将交互式开发与隔离评估分离。</p>
+<p><strong>为什么值得看：</strong>首个面向编码智能体构建搜索/RAG 系统的基准，任务设计对检索工程有直接参考。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv RAG</p>]]></description>
+    </item>
+  </channel>
+</rss>
