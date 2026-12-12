@@ -35,7 +35,7 @@ class DigestItem:
 
 @dataclass
 class SourceFetchStat:
-    """Per-source fetch report for diagnostics and future health checks."""
+    """Per-source fetch and funnel report for observability and future health checks."""
 
     name: str
     url: str
@@ -43,4 +43,7 @@ class SourceFetchStat:
     raw_count: int = 0
     in_window_count: int = 0
     matched_count: int = 0
+    capped_count: int = 0
+    candidate_count: int = 0
+    selected_count: int = 0
     error: str | None = None

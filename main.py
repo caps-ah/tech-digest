@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
 import logging
 from pathlib import Path
@@ -12,7 +13,7 @@ from typing import Any
 import yaml
 
 from feed import write_feed
-from fetch import fetch_topic_items
+from fetch import DEFAULT_MAX_PER_SOURCE, fetch_topic_items
 from filter_llm import filter_topic_items
 from models import DigestItem, Item, SourceFetchStat
 from state import SeenState
@@ -59,19 +60,40 @@ def load_config(path: Path) -> dict[str, Any]:
     return data
 
 
-def print_source_summary(topic_name: str, stats: list[SourceFetchStat]) -> None:
-    print(f"\n=== 主题 [{topic_name}] 抓取汇总（共 {len(stats)} 个源） ===")
+def print_topic_summary_table(topic_name: str, stats: list[SourceFetchStat]) -> None:
+    """Print an observability summary table across all sources for one topic."""
+    print(f"\n=== 主题 [{topic_name}] 运行汇总表（共 {len(stats)} 个源） ===")
+    header = (
+        f"{'信息源':<28} | {'状态':<4} | {'抓取(原/窗/筛/限)':<18} | "
+        f"{'进入候选':>8} | {'最终入选':>8} | 失败原因"
+    )
+    print(header)
+    print("-" * len(header))
+
     failed = 0
-    for idx, st in enumerate(stats, start=1):
-        if st.ok:
-            print(
-                f"  [{idx}] OK   | {st.name}: "
-                f"原始={st.raw_count}, 时间窗内={st.in_window_count}, 过滤后={st.matched_count}"
-            )
-        else:
+    total_raw = 0
+    total_candidates = 0
+    total_selected = 0
+
+    for st in stats:
+        status = "OK" if st.ok else "FAIL"
+        if not st.ok:
             failed += 1
-            print(f"  [{idx}] FAIL | {st.name}: {st.error}")
-    print(f"--- 成功 {len(stats) - failed}/{len(stats)} 个源，失败 {failed} 个源 ---")
+        total_raw += st.raw_count
+        total_candidates += st.candidate_count
+        total_selected += st.selected_count
+        fetch_cols = f"{st.raw_count}/{st.in_window_count}/{st.matched_count}/{st.capped_count}"
+        reason = st.error or "-"
+        print(
+            f"{st.name:<28} | {status:<4} | {fetch_cols:<18} | "
+            f"{st.candidate_count:>8} | {st.selected_count:>8} | {reason}"
+        )
+
+    print("-" * len(header))
+    print(
+        f"总计：成功 {len(stats) - failed}/{len(stats)} 个源（失败 {failed}），"
+        f"原始抓取 {total_raw} 条，进入候选 {total_candidates} 条，最终入选 {total_selected} 条"
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -89,8 +111,9 @@ def main(argv: list[str] | None = None) -> int:
     feed_cfg = config.get("feed") or {}
     topics = list(config.get("topics") or [])
 
-    lookback_hours = float(settings.get("lookback_hours", 36))
+    lookback_hours = float(settings.get("lookback_hours", 72))
     max_candidates = int(settings.get("max_candidates_per_topic", 60))
+    default_max_per_source = int(settings.get("max_per_source", DEFAULT_MAX_PER_SOURCE))
 
     official_feed_path = Path(str(feed_cfg.get("output_path", "public/feed.xml")))
     if args.out:
@@ -106,6 +129,7 @@ def main(argv: list[str] | None = None) -> int:
 
     all_selected: list[DigestItem] = []
     all_unseen_candidates: list[Item] = []
+    topic_reports: list[tuple[str, list[SourceFetchStat]]] = []
 
     for topic_cfg in topics:
         topic_name = str(topic_cfg.get("name", "未命名主题"))
@@ -113,11 +137,15 @@ def main(argv: list[str] | None = None) -> int:
             topic_cfg=topic_cfg,
             lookback_hours=lookback_hours,
             max_candidates=max_candidates,
+            default_max_per_source=default_max_per_source,
             now=now,
         )
-        print_source_summary(topic_name, stats)
 
         unseen = seen_state.filter_unseen(candidates)
+        candidate_counts = Counter(item.source_name for item in unseen)
+        for st in stats:
+            st.candidate_count = candidate_counts.get(st.name, 0)
+
         logging.info(
             "主题 [%s] 去重汇总：候选=%d，未读=%d",
             topic_name,
@@ -127,8 +155,13 @@ def main(argv: list[str] | None = None) -> int:
         all_unseen_candidates.extend(unseen)
 
         selected = filter_topic_items(unseen, topic_cfg=topic_cfg, no_llm=args.no_llm)
+        selected_counts = Counter(item.source_name for item in selected)
+        for st in stats:
+            st.selected_count = selected_counts.get(st.name, 0)
+
         logging.info("主题 [%s] 入选条目数：%d", topic_name, len(selected))
         all_selected.extend(selected)
+        topic_reports.append((topic_name, stats))
 
     total_written = write_feed(
         new_items=all_selected,
@@ -153,6 +186,9 @@ def main(argv: list[str] | None = None) -> int:
             added,
             len(seen_state),
         )
+
+    for topic_name, stats in topic_reports:
+        print_topic_summary_table(topic_name, stats)
 
     return 0
 

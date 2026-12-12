@@ -32,6 +32,7 @@ jobs:
 
       - name: Generate daily RSS digest
         env:
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || '' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
           MIMO_TOKEN_PLAN_SETTING: ${{ secrets.MIMO_TOKEN_PLAN_SETTING }}

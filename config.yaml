@@ -1,6 +1,7 @@
 settings:
-  lookback_hours: 36
+  lookback_hours: 72
   max_candidates_per_topic: 60
+  max_per_source: 8
 
 feed:
   title: "个人前沿信息简报"
@@ -13,6 +14,7 @@ topics:
   - name: "RAG 与智能体"
     max_items: 5
     min_score: 6
+    max_selected_per_source: 2
     profile: |
       我是一名专注于大模型二次开发（RAG 与智能体）的 Python 软件工程师。
       我重点关注可落地的工程实践与硬核技术进展，包括但不限于：
@@ -50,10 +52,12 @@ topics:
       - "embedding"
     sources:
       - name: "arXiv RAG"
-        url: "https://export.arxiv.org/api/query?search_query=(cat:cs.CL+OR+cat:cs.IR+OR+cat:cs.AI)+AND+all:%22retrieval+augmented%22&sortBy=submittedDate&sortOrder=descending&max_results=30"
+        url: "https://export.arxiv.org/api/query?search_query=(cat:cs.CL+OR+cat:cs.IR+OR+cat:cs.AI)+AND+all:%22retrieval+augmented%22&sortBy=submittedDate&sortOrder=descending&max_results=20"
+        max_per_source: 12
 
       - name: "arXiv Agent"
-        url: "https://export.arxiv.org/api/query?search_query=(cat:cs.CL+OR+cat:cs.AI)+AND+(all:%22tool+use%22+OR+all:%22LLM+agent%22+OR+all:%22multi-agent%22)&sortBy=submittedDate&sortOrder=descending&max_results=30"
+        url: "https://export.arxiv.org/api/query?search_query=(cat:cs.CL+OR+cat:cs.AI)+AND+(all:%22tool+use%22+OR+all:%22LLM+agent%22+OR+all:%22multi-agent%22)&sortBy=submittedDate&sortOrder=descending&max_results=20"
+        max_per_source: 12
 
       - name: "Hugging Face Blog"
         url: "https://huggingface.co/blog/feed.xml"
@@ -78,12 +82,15 @@ topics:
 
       - name: "LangChain Releases"
         url: "https://github.com/langchain-ai/langchain/releases.atom"
+        max_per_source: 3
 
       - name: "LangGraph Releases"
         url: "https://github.com/langchain-ai/langgraph/releases.atom"
+        max_per_source: 3
 
       - name: "LlamaIndex Releases"
         url: "https://github.com/run-llama/llama_index/releases.atom"
+        max_per_source: 3
 
       - name: "Simon Willison"
         url: "https://simonwillison.net/atom/everything/"
@@ -114,6 +121,7 @@ topics:
   # - name: "大模型推理与部署优化"
   #   max_items: 4
   #   min_score: 6
+  #   max_selected_per_source: 2
   #   profile: |
   #     关注 vLLM、SGLang、TensorRT-LLM、量化（FP8/INT4）、KV Cache 优化、
   #     Speculative Decoding、MoE 调度与吞吐延迟压测报告。
@@ -128,13 +136,16 @@ topics:
   #   sources:
   #     - name: "vLLM Releases"
   #       url: "https://github.com/vllm-project/vllm/releases.atom"
+  #       max_per_source: 3
   #     - name: "SGLang Releases"
   #       url: "https://github.com/sgl-project/sglang/releases.atom"
+  #       max_per_source: 3
 
   # --- 示例 Topic 2（按需取消注释启用）---
   # - name: "AI 编程与开发工具"
   #   max_items: 4
   #   min_score: 6
+  #   max_selected_per_source: 2
   #   profile: |
   #     关注代码智能体（Coding Agent）、SWE-bench 评测、IDE 集成、代码检索与重构自动化、
   #     以及面向软件工程团队的落地经验。排除泛泛的“AI 取代程序员”类讨论。

@@ -26,6 +26,7 @@ FETCH_RETRY_BACKOFF_SECONDS = 2.0
 RETRYABLE_STATUS_CODES = {502, 503, 504}
 SUMMARY_MAX_CHARS = 600
 ARXIV_MIN_INTERVAL_SECONDS = 3.0
+DEFAULT_MAX_PER_SOURCE = 8
 
 
 class _HTMLStripper(HTMLParser):
@@ -110,15 +111,39 @@ def keyword_matches(text: str, keywords: list[str]) -> bool:
     return False
 
 
+def _resolve_positive_int(value: Any, default: int, field_name: str) -> int:
+    if value is None:
+        return default
+    parsed = int(value)
+    if parsed <= 0:
+        raise ValueError(f"{field_name} 必须为正整数，当前值: {value!r}")
+    return parsed
+
+
+def _classify_request_error(exc: requests.RequestException) -> str:
+    if isinstance(exc, requests.Timeout):
+        return f"超时 ({exc})"
+    if isinstance(exc, requests.HTTPError):
+        code = exc.response.status_code if exc.response is not None else "unknown"
+        return f"HTTP 非 200 (HTTP {code})"
+    return f"网络异常 ({exc})"
+
+
 def fetch_source(
     source_cfg: dict[str, Any],
     lookback_hours: float,
+    max_per_source: int | None = None,
     now: datetime | None = None,
 ) -> tuple[list[Item], SourceFetchStat]:
-    """Fetch a single RSS/Atom source and apply time-window & must_match filters."""
+    """Fetch a single RSS/Atom source, apply time-window, must_match, and per-source cap."""
     name = str(source_cfg["name"])
     url = str(source_cfg["url"])
     must_match = [str(k) for k in (source_cfg.get("must_match") or [])]
+    effective_cap = _resolve_positive_int(
+        source_cfg.get("max_per_source"),
+        default=max_per_source if max_per_source is not None else DEFAULT_MAX_PER_SOURCE,
+        field_name=f"source[{name}].max_per_source",
+    )
     fetch_time = now or datetime.now(timezone.utc)
     cutoff = fetch_time - timedelta(hours=lookback_hours)
 
@@ -143,7 +168,10 @@ def fetch_source(
                 )
                 time.sleep(FETCH_RETRY_BACKOFF_SECONDS)
                 continue
-            resp.raise_for_status()
+            if resp.status_code != 200:
+                reason = f"HTTP 非 200 (HTTP {resp.status_code})"
+                logger.warning("抓取源 [%s] 失败 (%s): %s", name, url, reason)
+                return [], SourceFetchStat(name=name, url=url, ok=False, error=reason)
             last_exc = None
             break
         except (requests.Timeout, requests.ConnectionError) as exc:
@@ -164,15 +192,20 @@ def fetch_source(
             break
 
     if last_exc is not None or resp is None:
-        logger.warning("抓取源 [%s] 失败 (%s): %s", name, url, last_exc)
-        return [], SourceFetchStat(name=name, url=url, ok=False, error=str(last_exc))
+        reason = _classify_request_error(last_exc) if last_exc is not None else "网络异常 (empty response)"
+        logger.warning("抓取源 [%s] 失败 (%s): %s", name, url, reason)
+        return [], SourceFetchStat(name=name, url=url, ok=False, error=reason)
 
     parsed = feedparser.parse(resp.content)
     entries = list(parsed.entries or [])
-    if getattr(parsed, "bozo", False) and not entries:
-        bozo_err = str(getattr(parsed, "bozo_exception", "Unknown feed parse error"))
-        logger.warning("解析源 [%s] 失败 (%s): %s", name, url, bozo_err)
-        return [], SourceFetchStat(name=name, url=url, ok=False, error=bozo_err)
+    if not entries:
+        if getattr(parsed, "bozo", False):
+            bozo_err = str(getattr(parsed, "bozo_exception", "Unknown feed parse error"))
+            reason = f"解析 0 条 ({bozo_err})"
+        else:
+            reason = "解析 0 条"
+        logger.warning("解析源 [%s] 失败 (%s): %s", name, url, reason)
+        return [], SourceFetchStat(name=name, url=url, ok=False, error=reason)
 
     in_window: list[Item] = []
     matched: list[Item] = []
@@ -203,6 +236,10 @@ def fetch_source(
         if not must_match or keyword_matches(f"{item.title}\n{item.summary}", must_match):
             matched.append(item)
 
+    # 先按单源时间倒序截断，再进入跨源合并去重
+    matched.sort(key=lambda x: x.published, reverse=True)
+    capped = matched[:effective_cap]
+
     stat = SourceFetchStat(
         name=name,
         url=url,
@@ -210,18 +247,25 @@ def fetch_source(
         raw_count=len(entries),
         in_window_count=len(in_window),
         matched_count=len(matched),
+        capped_count=len(capped),
     )
-    return matched, stat
+    return capped, stat
 
 
 def fetch_topic_items(
     topic_cfg: dict[str, Any],
     lookback_hours: float,
     max_candidates: int,
+    default_max_per_source: int = DEFAULT_MAX_PER_SOURCE,
     now: datetime | None = None,
 ) -> tuple[list[Item], list[SourceFetchStat]]:
-    """Fetch all sources for one topic, deduplicate by link, sort newest-first, and cap."""
+    """Fetch all sources for one topic: per-source cap -> merge & dedup -> sort newest -> topic cap."""
     fetch_time = now or datetime.now(timezone.utc)
+    default_cap = _resolve_positive_int(
+        default_max_per_source,
+        default=DEFAULT_MAX_PER_SOURCE,
+        field_name="settings.max_per_source",
+    )
     sources = list(topic_cfg.get("sources") or [])
     stats: list[SourceFetchStat] = []
     dedup: dict[str, Item] = {}
@@ -235,7 +279,12 @@ def fetch_topic_items(
             if elapsed < ARXIV_MIN_INTERVAL_SECONDS:
                 time.sleep(ARXIV_MIN_INTERVAL_SECONDS - elapsed)
 
-        items, stat = fetch_source(source_cfg, lookback_hours=lookback_hours, now=fetch_time)
+        items, stat = fetch_source(
+            source_cfg,
+            lookback_hours=lookback_hours,
+            max_per_source=default_cap,
+            now=fetch_time,
+        )
         if host.endswith("arxiv.org"):
             last_arxiv_ts = time.monotonic()
 
@@ -245,8 +294,16 @@ def fetch_topic_items(
             if existing is None or item.published > existing.published:
                 dedup[item.link] = item
 
-    candidates = sorted(dedup.values(), key=lambda x: x.published, reverse=True)
-    return candidates[:max_candidates], stats
+    candidates = sorted(dedup.values(), key=lambda x: x.published, reverse=True)[:max_candidates]
+    return candidates, stats
 
 
-__all__ = ["Item", "SourceFetchStat", "fetch_source", "fetch_topic_items", "keyword_matches", "strip_html"]
+__all__ = [
+    "DEFAULT_MAX_PER_SOURCE",
+    "Item",
+    "SourceFetchStat",
+    "fetch_source",
+    "fetch_topic_items",
+    "keyword_matches",
+    "strip_html",
+]
