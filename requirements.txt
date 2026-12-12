@@ -1,0 +1,4 @@
+feedparser
+pyyaml
+google-genai
+requests

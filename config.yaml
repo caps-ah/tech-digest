@@ -1,0 +1,157 @@
+settings:
+  lookback_hours: 36
+  max_candidates_per_topic: 60
+
+feed:
+  title: "个人前沿信息简报"
+  description: "面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）"
+  link: "https://caps-ah.github.io/tech-digest/"
+  output_path: "public/feed.xml"
+  retention_days: 14
+
+topics:
+  - name: "RAG 与智能体"
+    max_items: 5
+    min_score: 6
+    profile: |
+      我是一名专注于大模型二次开发（RAG 与智能体）的 Python 软件工程师。
+      我重点关注可落地的工程实践与硬核技术进展，包括但不限于：
+      - 检索策略：混合检索、稀疏/稠密检索、文档解析与切分、查询改写与索引优化
+      - 重排（Rerank）：Cross-Encoder、Late Interaction、排序质量与延迟权衡
+      - 评测与可观测性：RAG/Agent 评测体系、Benchmark、错误归因与线上监控
+      - 记忆系统：短期/长期记忆、情景记忆、状态持久化与跨会话一致性
+      - 工具调用与 MCP：Function Calling、Model Context Protocol 协议与生态、沙箱与安全执行
+      - 多智能体编排：状态图、任务规划与反思、协作机制、可靠性与成本控制
+      - 上下文工程（Context Engineering）：长上下文管理、压缩裁剪、缓存与提示词工程
+
+      明显加分项：附带开源代码或可复现实现、严谨的实验数据与消融对比、主流框架（LangChain/LangGraph/LlamaIndex 等）的实质性版本更新与架构剖析、一线生产踩坑复盘。
+      明确排除：纯营销软文、融资/估值新闻、泛泛而谈的宏观行业评论、标题党及缺乏技术细节的公关稿。
+    # 仅在 LLM 不可用或 --no-llm 降级模式时用于关键词命中排序
+    fallback_keywords:
+      - "rag"
+      - "retrieval"
+      - "rerank"
+      - "reranker"
+      - "agent"
+      - "agents"
+      - "multi-agent"
+      - "tool use"
+      - "tool calling"
+      - "function calling"
+      - "mcp"
+      - "memory"
+      - "context engineering"
+      - "eval"
+      - "evals"
+      - "benchmark"
+      - "langgraph"
+      - "langchain"
+      - "llamaindex"
+      - "embedding"
+    sources:
+      - name: "arXiv RAG"
+        url: "https://export.arxiv.org/api/query?search_query=(cat:cs.CL+OR+cat:cs.IR+OR+cat:cs.AI)+AND+all:%22retrieval+augmented%22&sortBy=submittedDate&sortOrder=descending&max_results=30"
+
+      - name: "arXiv Agent"
+        url: "https://export.arxiv.org/api/query?search_query=(cat:cs.CL+OR+cat:cs.AI)+AND+(all:%22tool+use%22+OR+all:%22LLM+agent%22+OR+all:%22multi-agent%22)&sortBy=submittedDate&sortOrder=descending&max_results=30"
+
+      - name: "Hugging Face Blog"
+        url: "https://huggingface.co/blog/feed.xml"
+        must_match:
+          - "rag"
+          - "retrieval"
+          - "agent"
+          - "agents"
+          - "mcp"
+          - "tool use"
+          - "tool calling"
+          - "function calling"
+          - "rerank"
+          - "reranker"
+          - "embedding"
+          - "embeddings"
+          - "memory"
+          - "context"
+          - "eval"
+          - "evals"
+          - "smolagents"
+
+      - name: "LangChain Releases"
+        url: "https://github.com/langchain-ai/langchain/releases.atom"
+
+      - name: "LangGraph Releases"
+        url: "https://github.com/langchain-ai/langgraph/releases.atom"
+
+      - name: "LlamaIndex Releases"
+        url: "https://github.com/run-llama/llama_index/releases.atom"
+
+      - name: "Simon Willison"
+        url: "https://simonwillison.net/atom/everything/"
+        must_match:
+          - "rag"
+          - "retrieval"
+          - "agent"
+          - "agents"
+          - "mcp"
+          - "tool use"
+          - "tool calling"
+          - "function calling"
+          - "rerank"
+          - "embedding"
+          - "embeddings"
+          - "memory"
+          - "context"
+          - "eval"
+          - "evals"
+
+      - name: "Lilian Weng"
+        url: "https://lilianweng.github.io/index.xml"
+
+      - name: "Hacker News (RAG & Agent)"
+        url: "https://hnrss.org/newest?q=RAG+OR+agent+OR+MCP+OR+rerank&points=50"
+
+  # --- 示例 Topic 1（按需取消注释启用）---
+  # - name: "大模型推理与部署优化"
+  #   max_items: 4
+  #   min_score: 6
+  #   profile: |
+  #     关注 vLLM、SGLang、TensorRT-LLM、量化（FP8/INT4）、KV Cache 优化、
+  #     Speculative Decoding、MoE 调度与吞吐延迟压测报告。
+  #     排除纯硬件广告与无实测数据的宣传稿。
+  #   fallback_keywords:
+  #     - "vllm"
+  #     - "sglang"
+  #     - "kv cache"
+  #     - "quantization"
+  #     - "speculative"
+  #     - "inference"
+  #   sources:
+  #     - name: "vLLM Releases"
+  #       url: "https://github.com/vllm-project/vllm/releases.atom"
+  #     - name: "SGLang Releases"
+  #       url: "https://github.com/sgl-project/sglang/releases.atom"
+
+  # --- 示例 Topic 2（按需取消注释启用）---
+  # - name: "AI 编程与开发工具"
+  #   max_items: 4
+  #   min_score: 6
+  #   profile: |
+  #     关注代码智能体（Coding Agent）、SWE-bench 评测、IDE 集成、代码检索与重构自动化、
+  #     以及面向软件工程团队的落地经验。排除泛泛的“AI 取代程序员”类讨论。
+  #   fallback_keywords:
+  #     - "coding agent"
+  #     - "swe-bench"
+  #     - "code generation"
+  #     - "mcp"
+  #     - "ide"
+  #   sources:
+  #     - name: "Hacker News (Coding Agent)"
+  #       url: "https://hnrss.org/newest?q=%22coding+agent%22+OR+%22SWE-bench%22+OR+Cursor+OR+Aider&points=50"
+
+# --- 第三阶段预留：月度信息源体检与发现（当前阶段不启用）---
+# discovery:
+#   enabled: false
+#   schedule: "monthly"
+#   min_hit_rate: 0.05
+#   max_consecutive_failures: 5
+#   candidate_registries: []
