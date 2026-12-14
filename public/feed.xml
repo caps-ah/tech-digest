@@ -5,7 +5,37 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 13 Dec 2026 10:11:21 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 10:56:20 GMT</lastBuildDate>
+    <item>
+      <title>QiMeng-KernelAgent：打通高性能 Kernel 生成的反馈-动作闭环</title>
+      <link>https://arxiv.org/abs/2612.18369v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.18369v1</guid>
+      <pubDate>Mon, 14 Dec 2026 10:56:20 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>指出 LLM agent 生成、验证、优化 GPU kernel 时的核心瓶颈是「断裂的反馈-动作闭环」：硬件 profiling 只暴露执行症状，无法可靠映射到瓶颈因果与可执行的程序修改，导致优化 token 消耗高且远不及专家水平。摘要截断处未见具体实验数据。</p>
+<p><strong>为什么值得看：</strong>其「反馈信号无法转化为可执行动作」的问题诊断，直接对应智能体工程中的「工具调用反馈闭环与错误归因」，问题定义清晰、针对性强，在本批 9 条中工程洞察最突出，故为唯一 8 分；但因摘要未附数据与代码，不给 9 分。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-11</p>]]></description>
+    </item>
+    <item>
+      <title>shot-scraper video：让智能体录制自己操作过程的视频</title>
+      <link>https://simonwillison.net/2026/Dec/13/shot-scraper-video/</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/13/shot-scraper-video/</guid>
+      <pubDate>Mon, 14 Dec 2026 10:56:19 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>shot-scraper 新增 video 子命令，用 YAML 描述对网站的一系列操作并录制视频，格式专为智能体设计——智能体先读取 --help 输出学习语法即可编写。这是作者 Datasette Advent Day 13 的日更条目。</p>
+<p><strong>为什么值得看：</strong>与智能体工程中的「工具调用」环节直接相关：提供了一种让 agent 通过读取 CLI 帮助文档自学会编写结构化操作脚本的模式，可借鉴到 agent 工具设计与可观测性（操作回放），但偏轻量工具，深度不及同批 arXiv 评测类条目。</p>
+<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>Simon Willison ｜ <strong>原文发布：</strong>2026-12-13</p>]]></description>
+    </item>
+    <item>
+      <title>区分 LLM 智能体隐私评测中的「抽象化」与「隐瞒」</title>
+      <link>https://arxiv.org/abs/2612.18837v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.18837v1</guid>
+      <pubDate>Mon, 14 Dec 2026 10:56:18 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>指出仅用泄露率无法区分 agent 是给出了更粗粒度的信息版本还是直接隐瞒；研究用第二个模型对 agent 外发消息做 redaction 审查，在 182 个 ConVerse 案例上对比 8 种防御配置，发现按其评分规则攻击成功率最低的配置中，有一半「成功防御」实为直接隐瞒。</p>
+<p><strong>为什么值得看：</strong>对应智能体工程的「安全执行与消息外发监控」环节，给出了 8 种防御配置的对比实验和评分陷阱警示，评测思路扎实，但场景偏隐私防御而非 RAG 主链路，故给 7 分而非 8 分。</p>
+<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-11</p>]]></description>
+    </item>
     <item>
       <title>LangChain 1.6.0 发布：新增原生工具搜索模式</title>
       <link>https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0</link>
