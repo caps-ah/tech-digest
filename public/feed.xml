@@ -5,7 +5,57 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 14 Dec 2026 10:56:20 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 16:58:22 GMT</lastBuildDate>
+    <item>
+      <title>KV-CHEESE：面向长程智能体的主动学习式 KV 驱逐</title>
+      <link>https://arxiv.org/abs/2612.22802v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.22802v1</guid>
+      <pubDate>Tue, 15 Dec 2026 16:58:22 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>指出长程工具调用智能体中探索性推理与工具观测通常占常驻上下文三分之二以上，导致 GPU 显存耗尽与前缀缓存抖动；提出 KV-CHEESE，将主动学习式 KV 驱逐与低侵入稀疏服务运行时协同设计，缓解训练式驱逐启发式导致的额外模型轮次与工具调用。</p>
+<p><strong>为什么值得看：</strong>直接命中长上下文管理、压缩裁剪与缓存抖动这一上下文工程核心痛点，并量化了上下文占用与额外工具调用代价，是同批中对生产落地最相关的少数论文之一。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-14</p>]]></description>
+    </item>
+    <item>
+      <title>LLM 智能体的主动工具发现与检索：从相关性到执行</title>
+      <link>https://arxiv.org/abs/2612.22756v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.22756v1</guid>
+      <pubDate>Tue, 15 Dec 2026 16:58:21 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>研究智能体在 MCP 服务器、Agent Skills 等大目录中的主动工具发现，将其建模为目标选择与查询表达分离的获取控制问题，并识别出「前置暴露-选择差距」：在给定未满足前置能力前沿时，LLM 自主选择前沿能力的比例在评测中至多 20%。</p>
+<p><strong>为什么值得看：</strong>直接针对 MCP 工具目录检索这一工具调用关键环节，并给出明确的失败模式与量化数据，优于同批泛泛的 MCP 生态新闻。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-14</p>]]></description>
+    </item>
+    <item>
+      <title>langgraph-checkpoint==4.4.0 发布</title>
+      <link>https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0</link>
+      <guid isPermaLink="true">https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.0</guid>
+      <pubDate>Tue, 15 Dec 2026 16:58:20 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>langgraph-checkpoint 4.4.0 更新：在 saver 接口中新增 transcript 存储能力并加入 TranscriptChannel，同时发布 checkpoint-conformance 0.0.3，另有依赖与 langsmith 升级等杂项变更。</p>
+<p><strong>为什么值得看：</strong>直接对应智能体状态持久化与轨迹记录环节，是记忆/检查点工程的实质性接口演进，在同批 LangChain 系更新中信息最完整。</p>
+<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>LangGraph Releases ｜ <strong>原文发布：</strong>2026-12-14</p>]]></description>
+    </item>
+    <item>
+      <title>检索最优不等于知识最优：带置信度塑形的解耦式智能体搜索</title>
+      <link>https://arxiv.org/abs/2612.20834v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.20834v1</guid>
+      <pubDate>Tue, 15 Dec 2026 16:58:19 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>指出智能体检索需在不完美检索系统下工作：知识最优轨迹（逻辑严密的子查询分解）可能检索不到证据，而检索最优轨迹可能依赖看似离题的子查询；现有方法通常耦合子查询生成与证据推理的单一策略，提出解耦式搜索与置信度塑形。</p>
+<p><strong>为什么值得看：</strong>直击 agentic RAG 中查询改写/多轮检索策略与评测目标不一致这一核心矛盾，理论上扎实，但为训练方法研究、摘要未附可复现代码或完整数据。</p>
+<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-13</p>]]></description>
+    </item>
+    <item>
+      <title>langchain==1.7.0 发布</title>
+      <link>https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0</link>
+      <guid isPermaLink="true">https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.7.0</guid>
+      <pubDate>Tue, 15 Dec 2026 16:58:18 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>langchain 1.7.0 版本更新，包含跳过被省略中间件输入的 scrub 性能优化、弃用智能体 v3 事件流钩子，以及在 PIIMiddleware 输出流式或持久化前进行脱敏的修复。</p>
+<p><strong>为什么值得看：</strong>涉及智能体中间件与事件流接口变更，对基于 LangChain 的智能体编排升级有直接参考，但整体属小版本增量改进，价值低于同批带评测数据的论文。</p>
+<p><strong>评分：</strong>6/10 ｜ <strong>来源：</strong>LangChain Releases ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
+    </item>
     <item>
       <title>QiMeng-KernelAgent：打通高性能 Kernel 生成的反馈-动作闭环</title>
       <link>https://arxiv.org/abs/2612.18369v1</link>
