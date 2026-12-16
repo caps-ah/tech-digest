@@ -5,7 +5,57 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Tue, 15 Dec 2026 16:58:22 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 10:16:10 GMT</lastBuildDate>
+    <item>
+      <title>忠实但错误：罗马化码混查询破坏检索，而忠实性指标几乎不动</title>
+      <link>https://arxiv.org/abs/2612.23682v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.23682v1</guid>
+      <pubDate>Wed, 16 Dec 2026 10:16:10 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>在泰米尔语、泰卢固语、印地语的 421 条人工校验罗马化查询测试集上发现，罗马化查询比完全换一种语言更伤检索：对最强检索器，英文查询比罗马化查询的 nDCG@10 高 0.1426（p = 4.4×10^-17），而标准忠实性监控几乎察觉不到答案变化。</p>
+<p><strong>为什么值得看：</strong>为检索评测与线上监控提供了带显著性检验的量化失败案例——查询形态破坏排序但忠实性指标不报警，直接支撑评测体系与错误归因建设，是本批证据最硬的候选。</p>
+<p><strong>评分：</strong>9/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
+    </item>
+    <item>
+      <title>信息检索与 RAG 中的形式偏差：偏好、机制、缓解与挑战</title>
+      <link>https://arxiv.org/abs/2612.24877v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24877v1</guid>
+      <pubDate>Wed, 16 Dec 2026 10:16:09 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>综述指出检索器会按文档的写作与呈现方式打分（形式偏差），如偏好模型生成文本、短段落、证据前置、字面词项重叠等，并且这些偏好会向下游传播，影响生成器读取与引用的来源以及人写内容的可见性。</p>
+<p><strong>为什么值得看：</strong>直击检索排序质量与 RAG 评测中的系统性偏差来源，可指导重排与索引优化，是本批与检索环节最贴合且议题系统性的少数候选之一。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
+    </item>
+    <item>
+      <title>CertMem：基于确定性答案实现可靠的 LLM 智能体长期记忆</title>
+      <link>https://arxiv.org/abs/2612.24625v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24625v1</guid>
+      <pubDate>Wed, 16 Dec 2026 10:16:08 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>指出既有智能体记忆假设冲突事实总能分出唯一胜者（新覆盖旧、读取时归一），而当证据仅部分有序（晚记录的事实、未核实报告、无日期陈述）或事实存在依赖时该假设失效，由此提出面向可靠长期记忆的方法。摘要截断。</p>
+<p><strong>为什么值得看：</strong>直击长期记忆中的冲突消解与跨会话一致性这一具体工程难题，是本批记忆方向少数正面处理冲突语义的候选，明显优于泛泛的多智能体理论条目。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
+    </item>
+    <item>
+      <title>用 Fly Sprites 为 Datasette Agent 提供沙箱代码执行环境</title>
+      <link>https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/</guid>
+      <pubDate>Wed, 16 Dec 2026 10:16:07 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Fly 发布 Sprites 2.0 沙箱产品，作者为其 Datasette Agent 增加沙箱代码执行能力，用于导入任意数据和执行 SQL 无法表达的数据清洗操作，并演示了新插件 datasette-agent-sandbox-sprites。摘要在插件描述处截断。</p>
+<p><strong>为什么值得看：</strong>直接对应智能体的沙箱与安全执行环节，且有视频演示与插件落地，但缺乏实验数据，弱于本批带严谨评测的候选。</p>
+<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>Simon Willison ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
+    </item>
+    <item>
+      <title>打破编排单一文化：通过多编排强化学习训练可泛化的 LLM 智能体</title>
+      <link>https://arxiv.org/abs/2612.24687v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.24687v1</guid>
+      <pubDate>Wed, 16 Dec 2026 10:16:06 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>指出多数 RL 训练工具调用智能体时固定使用单一编排（如 ReAct），而不同编排编码了不同的问题分解与工具使用归纳偏置，具有互补的任务类型优势，因此提出 Multi-Orchestration RL 让智能体从多样推理策略中联合学习以提升泛化。摘要截断，未见具体数据。</p>
+<p><strong>为什么值得看：</strong>直接关联智能体编排与规划策略的训练选择，对理解 ReAct 等编排的归纳偏置有工程启示，但摘要未给出实验数据故不及本批最高分候选。</p>
+<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
+    </item>
     <item>
       <title>KV-CHEESE：面向长程智能体的主动学习式 KV 驱逐</title>
       <link>https://arxiv.org/abs/2612.22802v1</link>
