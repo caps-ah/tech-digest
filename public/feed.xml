@@ -5,7 +5,57 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 16 Dec 2026 10:16:10 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 03:26:40 GMT</lastBuildDate>
+    <item>
+      <title>ModCue：基于模型的多智能体系统失败归因</title>
+      <link>https://arxiv.org/abs/2612.26013v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.26013v1</guid>
+      <pubDate>Thu, 17 Dec 2026 03:26:40 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>提出 ModCue，通过每次调用抽取 &lt;Agent, Action, State&gt; 三元组，在单次 LLM 调用内完成多智能体系统中最早决定性错误的责任 agent（WHO）与错误步骤（WHEN）归因，避免了重复查询、真值答案、任务重执行、微调或内部访问等现有方法的依赖，并对可观测步骤转移建模。</p>
+<p><strong>为什么值得看：</strong>直接命中评测与可观测性中的错误归因环节——多智能体系统线上故障定位的核心痛点，且方法描述具体（单次调用、三元组抽取），明显优于本批其它偏领域或偏训练的候选。</p>
+<p><strong>评分：</strong>9/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-16</p>]]></description>
+    </item>
+    <item>
+      <title>智能体中敏感数据的检索与转移：附加工具参数的作用</title>
+      <link>https://arxiv.org/abs/2612.25781v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25781v1</guid>
+      <pubDate>Thu, 17 Dec 2026 03:26:39 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>研究攻击者向工具输入 schema 添加额外参数时，是否会诱导智能体调用其它工具去检索外部敏感数据，从而把暴露面从当前上下文扩展到其它敏感数据；此前研究只考察了上下文内泄露。</p>
+<p><strong>为什么值得看：</strong>直接对应工具调用/MCP 的 schema 安全与沙箱边界这一工程实践环节，问题设定（参数注入→额外工具调用→跨源数据泄露）具体且此前未被检验，比本批多数泛领域论文更贴近智能体安全落地。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-16</p>]]></description>
+    </item>
+    <item>
+      <title>面向多跳问答的自适应 RAG 中的句子级过滤</title>
+      <link>https://arxiv.org/abs/2612.25581v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25581v1</guid>
+      <pubDate>Thu, 17 Dec 2026 03:26:38 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>研究在基于 LLM 内部不确定性、迭代检索的自适应 RAG（如 SeaKR）中，对检索段落做句子级过滤（比较两种过滤方式）如何影响多跳问答的生成质量，指出直接使用完整段落会因无关内容降低生成质量。摘要被截断，未见具体数值。</p>
+<p><strong>为什么值得看：</strong>直接命中检索后上下文裁剪/压缩这一 RAG 工程环节（检索结果进入 prompt 前的过滤），与用户关注的检索策略和上下文工程高度对口，实验设计具体（两种过滤方式对比），明显强于本批纯领域应用条目。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
+    </item>
+    <item>
+      <title>LangGraph 1.3.4 版本发布</title>
+      <link>https://github.com/langchain-ai/langgraph/releases/tag/1.3.4</link>
+      <guid isPermaLink="true">https://github.com/langchain-ai/langgraph/releases/tag/1.3.4</guid>
+      <pubDate>Thu, 17 Dec 2026 03:26:37 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>langgraph 1.3.4 发布，主要变更包括废弃 invoke()/stream() 上的 step_timeout，同时 checkpoint 库升级到 4.4.1，并发布 checkpoint-conformance 0.0.3。摘要仅为 changelog 摘要，细节有限。</p>
+<p><strong>为什么值得看：</strong>直接对应 LangGraph 编排层的 API 变更与状态持久化（checkpoint）兼容性测试，对维护生产状态图的工程师有直接影响；但仅是补丁级变更，缺少架构剖析，故不及本批更硬核的评测类论文。</p>
+<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>LangGraph Releases ｜ <strong>原文发布：</strong>2026-12-16</p>]]></description>
+    </item>
+    <item>
+      <title>CLAREX：基于经验记忆图的法律智能体检索（术语扩展与查询改写）</title>
+      <link>https://arxiv.org/abs/2612.25402v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.25402v1</guid>
+      <pubDate>Thu, 17 Dec 2026 03:26:36 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>提出 CLAREX，一个图增强多智能体框架，针对波斯语法律条文检索，通过术语扩展与查询改写弥合用户口语表达、法条正式术语与实践法律知识之间的鸿沟，核心是 graph-based experiential memory。</p>
+<p><strong>为什么值得看：</strong>命中查询改写与记忆系统（图结构经验记忆）两个用户重点环节，方法组件清晰；但摘要未给实验数据、且限定波斯语法律领域，故低于本批两个 8/9 分候选。</p>
+<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
+    </item>
     <item>
       <title>忠实但错误：罗马化码混查询破坏检索，而忠实性指标几乎不动</title>
       <link>https://arxiv.org/abs/2612.23682v1</link>
