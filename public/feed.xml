@@ -5,7 +5,47 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 17 Dec 2026 03:26:40 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 02:37:33 GMT</lastBuildDate>
+    <item>
+      <title>Alambic：可 CPU 运行的开源医学重排模型</title>
+      <link>https://arxiv.org/abs/2612.26959v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.26959v1</guid>
+      <pubDate>Fri, 18 Dec 2026 02:37:33 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>针对医院与小团队无法使用 GPU 部署 4-8B 语言模型重排器的痛点，发布 68M、120M、310M 三个 CPU 可运行的开源生物医学重排模型，在四个生物医学、临床与推理密集检索基准上均超越同规模开源重排器，68M 模型得分超过所有 568M 以下开源重排器。</p>
+<p><strong>为什么值得看：</strong>直接服务 RAG 检索链路的重排环节，给出开源权重、明确的多基准对比与体积-质量数据，是本批唯一同时具备生产可部署性与扎实评测依据的条目。</p>
+<p><strong>评分：</strong>9/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-16</p>]]></description>
+    </item>
+    <item>
+      <title>LACE：低秩压缩对智能体能力的隐性成本评测</title>
+      <link>https://arxiv.org/abs/2612.27611v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.27611v1</guid>
+      <pubDate>Fri, 18 Dec 2026 02:37:32 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>提出 LACE 系统评测低秩分解对五类智能体能力（工作流生成、工具使用、复杂指令遵循、长上下文理解、交互式应用）的影响，多种低秩方法均导致能力下降，长上下文理解降幅显著。</p>
+<p><strong>为什么值得看：</strong>直接量化了模型压缩这一降本手段对工具调用与长上下文能力的损害，为智能体系统的成本-质量权衡提供实测依据，评测维度比同批多数论文更贴近工程决策。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-16</p>]]></description>
+    </item>
+    <item>
+      <title>StatValidBench：评测数据分析智能体统计结论有效性</title>
+      <link>https://arxiv.org/abs/2612.26972v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.26972v1</guid>
+      <pubDate>Fri, 18 Dec 2026 02:37:31 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>指出仅评测代码执行或流程完成无法保证结论正确，提出直接评测「上下文到结论」链条的基准：72 个跨六类统计设定的受控仿真任务（答案键由预设可执行分析重算）加 20 个经统计专家确认的公开数据任务。</p>
+<p><strong>为什么值得看：</strong>针对 Agent 评测中「操作成功≠结论正确」的错误归因盲区给出可复现基准，评测方法学比同批多数 agent benchmark 更贴近线上质量监控需求。</p>
+<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-16</p>]]></description>
+    </item>
+    <item>
+      <title>langchain-openai 1.8.11 版本更新</title>
+      <link>https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.11</link>
+      <guid isPermaLink="true">https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.11</guid>
+      <pubDate>Fri, 18 Dec 2026 02:37:30 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>该补丁版本包含 Responses API 自定义工具调用增量流式输出、持久化 reasoning 输出项等特性，以及模型 profile 数据的刷新与修复。属于小版本增量更新，无架构级变化。</p>
+<p><strong>为什么值得看：</strong>涉及 Function Calling 流式处理与模型能力档位配置，对工具调用链路有直接影响，但相比本批的评测基准与重排模型仅属常规补丁级更新。</p>
+<p><strong>评分：</strong>6/10 ｜ <strong>来源：</strong>LangChain Releases ｜ <strong>原文发布：</strong>2026-12-17</p>]]></description>
+    </item>
     <item>
       <title>ModCue：基于模型的多智能体系统失败归因</title>
       <link>https://arxiv.org/abs/2612.26013v1</link>
