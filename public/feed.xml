@@ -5,7 +5,57 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 18 Dec 2026 02:37:33 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 02:29:32 GMT</lastBuildDate>
+    <item>
+      <title>Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech</title>
+      <link>https://arxiv.org/abs/2612.28911v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.28911v1</guid>
+      <pubDate>Sat, 19 Dec 2026 02:29:32 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Full-duplex voice agents need sub-second interruption handling alongside multi-second reasoning and tool use. Project Alicization implements ALICE, a modular voice runtime that drafts speech speculatively, holds external writes until the user yields the floor, and delegates longer jobs to Claude Code or Codex over the Agent Client Protocol (ACP). On Full-Duplex-Bench (FDB v1-v3), ALICE-Live achieves the highest reported scores on interruption response (90.5%), disfluent tool pass@1 (72.0%), and live dialogue (4.212/5, official Gemini-2.5-Flash judge), with 0.589 s p50 first audio on answere...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 4 个工程关键词（agent, agents, tool use, memory）</p>
+<p><strong>评分：</strong>4/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-17</p>]]></description>
+    </item>
+    <item>
+      <title>LexBench-Web-Fetch: A Live-Web Content Acquisition Benchmark for Agent-Oriented Browsers and Web Tools</title>
+      <link>https://arxiv.org/abs/2612.28703v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.28703v1</guid>
+      <pubDate>Sat, 19 Dec 2026 02:29:31 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>As LLM-based agents advance in autonomous search, web browsing, and tool use, browsers and web tools have become critical infrastructure connecting agents to the open Web. To systematically evaluate their capabilities, we introduce Webstone (https://github.com/lexmount/webstone), an open evaluation framework supporting end-to-end evaluation across multiple tracks, benchmarks, and methods, with metrics for effectiveness, latency, and cost where applicable. Despite recent progress in static HTML extraction and end-to-end web agent evaluation, live-web content acquisition remains insufficientl...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 4 个工程关键词（agent, agents, tool use, benchmark）</p>
+<p><strong>评分：</strong>4/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-17</p>]]></description>
+    </item>
+    <item>
+      <title>Retrieval-Augmented Memory Is Not Enough: The Monotonic Retrieval Paradox in Long-Term Conversations</title>
+      <link>https://arxiv.org/abs/2612.28115v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.28115v1</guid>
+      <pubDate>Sat, 19 Dec 2026 02:29:30 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Conversational validity is non-monotonic: a later utterance can invalidate an earlier commitment. Candidate-local retrieval support moves the other way, since extending the history cannot lower a stored item&#x27;s score unless its record is rewritten or the scorer reads supersession relations. We call the mismatch the Monotonic Retrieval Paradox (MRP): a superseded commitment loses validity, keeps its support, and can outrank its replacement. Our position: a relevance-only path cannot guarantee current validity unless supersession information is represented and consumed before generation, and w...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 2 个工程关键词（retrieval, memory）</p>
+<p><strong>评分：</strong>2/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-17</p>]]></description>
+    </item>
+    <item>
+      <title>langgraph==1.3.5</title>
+      <link>https://github.com/langchain-ai/langgraph/releases/tag/1.3.5</link>
+      <guid isPermaLink="true">https://github.com/langchain-ai/langgraph/releases/tag/1.3.5</guid>
+      <pubDate>Sat, 19 Dec 2026 02:29:29 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Changes since 1.3.4 release(prebuilt): 1.2.0, langgraph 1.3.5 (#10228)</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 1 个工程关键词（langgraph）</p>
+<p><strong>评分：</strong>1/10 ｜ <strong>来源：</strong>LangGraph Releases ｜ <strong>原文发布：</strong>2026-12-18</p>]]></description>
+    </item>
+    <item>
+      <title>langgraph-prebuilt==1.2.0</title>
+      <link>https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.2.0</link>
+      <guid isPermaLink="true">https://github.com/langchain-ai/langgraph/releases/tag/prebuilt%3D%3D1.2.0</guid>
+      <pubDate>Sat, 19 Dec 2026 02:29:28 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Changes since prebuilt==1.1.3 release(prebuilt): 1.2.0, langgraph 1.3.5 (#10228) feat(prebuilt): name the tool call in the config ToolNode runs a tool with (#10192) release(langgraph): 1.3.4 (#10208) release(checkpoint): 4.4.1 (#10207) release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 (#10136) chore(deps-dev): bump ty from 0.0.95 to 1.2.0 in /libs/prebuilt in the ty group across 1 directory (#10046) release(langgraph): 1.3.3 (#10141) chore(deps): bump langsmith to 0.16.12 to drop orjson from the locks (#10116) release(checkpoint-sqlite): 3.2.0 (#10104) release(checkpoint-postgres): 3...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 1 个工程关键词（langgraph）</p>
+<p><strong>评分：</strong>1/10 ｜ <strong>来源：</strong>LangGraph Releases ｜ <strong>原文发布：</strong>2026-12-18</p>]]></description>
+    </item>
     <item>
       <title>Alambic：可 CPU 运行的开源医学重排模型</title>
       <link>https://arxiv.org/abs/2612.26959v1</link>
