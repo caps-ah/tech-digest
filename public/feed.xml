@@ -5,7 +5,17 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 19 Dec 2026 02:29:32 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 02:11:18 GMT</lastBuildDate>
+    <item>
+      <title>Google releases an open-source tool that reduces coding agent token usage</title>
+      <link>https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner</link>
+      <guid isPermaLink="true">https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner</guid>
+      <pubDate>Sun, 20 Dec 2026 02:11:18 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Article URL: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner Comments URL: https://news.ycombinator.com/item?id=50967147 Points: 99 # Comments: 27</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 1 个工程关键词（agent）</p>
+<p><strong>评分：</strong>1/10 ｜ <strong>来源：</strong>Hacker News (RAG &amp; Agent) ｜ <strong>原文发布：</strong>2026-12-19</p>]]></description>
+    </item>
     <item>
       <title>Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech</title>
       <link>https://arxiv.org/abs/2612.28911v1</link>
