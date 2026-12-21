@@ -5,7 +5,37 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 20 Dec 2026 02:11:18 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 02:29:35 GMT</lastBuildDate>
+    <item>
+      <title>KNIT: Recovering the Passage That Top-k Truncation Cuts</title>
+      <link>https://arxiv.org/abs/2612.30020v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.30020v1</guid>
+      <pubDate>Mon, 21 Dec 2026 02:29:35 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Retrieval-augmented generation (RAG) passes the top k passages of a retrieval pipeline to the LLM that answers. For a multi-hop question, the evidence is complete only when the top k holds every passage of the question&#x27;s evidence chain. But top-k selection scores each passage on its own, by how well it matches the question. The passage that completes a chain is often linked to the others only through a bridge entity the question never names, so it ranks low and falls outside the top k. We introduce KNIT, a training-free layer that selects the top k as a set. KNIT keeps the pipeline&#x27;s releva...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 2 个工程关键词（rag, retrieval）</p>
+<p><strong>评分：</strong>2/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-18</p>]]></description>
+    </item>
+    <item>
+      <title>DuetHarness: Bidirectional Policy-Harness Co-Optimization for LLM Agents</title>
+      <link>https://arxiv.org/abs/2612.30014v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.30014v1</guid>
+      <pubDate>Mon, 21 Dec 2026 02:29:34 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>The capability of a large language model (LLM) agent depends jointly on its policy and its harness, the executable runtime that mediates interaction with the environment. Existing work either optimizes one side or updates both, but learning still remains essentially one-sided. Co-optimization is difficult because the policy and harness control separate strategies, yet each update changes the problem faced by the other. In this paper, we cast their interaction as a common-payoff game in which each side is improved against the other&#x27;s current configuration. The idealized fixed point of this c...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 2 个工程关键词（agent, agents）</p>
+<p><strong>评分：</strong>2/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-18</p>]]></description>
+    </item>
+    <item>
+      <title>VideoTBA: Building Time Budget Awareness into Long-Video Reasoning Agents</title>
+      <link>https://arxiv.org/abs/2612.30006v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.30006v1</guid>
+      <pubDate>Mon, 21 Dec 2026 02:29:33 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Current long video agents ignore how long the user is willing to wait. Given a short time budget, they frequently fail to answer within the budget, and when forced to answer, they are much less accurate. To address this, we introduce time-budgeted long video question answering, a new problem in which a video agent must answer within a user-specified wall-clock budget, and study how to train agents to adapt their strategy to the given budget. We first build a time-budgeted harness that reports the remaining time at every turn and enforces a strict deadline, and train VideoTBA, an 8B multimod...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 2 个工程关键词（agent, agents）</p>
+<p><strong>评分：</strong>2/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-18</p>]]></description>
+    </item>
     <item>
       <title>Google releases an open-source tool that reduces coding agent token usage</title>
       <link>https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner</link>
