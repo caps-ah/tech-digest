@@ -5,7 +5,57 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 21 Dec 2026 02:29:35 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 04:04:56 GMT</lastBuildDate>
+    <item>
+      <title>Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution</title>
+      <link>https://arxiv.org/abs/2612.32947v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.32947v1</guid>
+      <pubDate>Tue, 22 Dec 2026 04:04:56 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>When a multi-agent collaboration fails, LLM judges audit its execution logs to identify the culprit. The agents provide these logs themselves, so an attacker agent may manipulate the audit. We introduce blame laundering: an attacker agent withholds the log of its fault and transfers the blame to an innocent agent. We test nine judges on 339 injected-fault traces from Who&amp;When Pro and repeat the attack on 117 natural failures from Who&amp;When: (a) On injected faults, withholding only the fault log transfers 54%-62% of correct audits, against 1%-9% for random deletion. On natural failures, it tr...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（agent, agents, multi-agent）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-20</p>]]></description>
+    </item>
+    <item>
+      <title>MemDelta: Learning Long-Term Parametric Memory for LLM Agents through Selective Delta-Rule Updates</title>
+      <link>https://arxiv.org/abs/2612.32931v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.32931v1</guid>
+      <pubDate>Tue, 22 Dec 2026 04:04:55 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Long-running LLM agents require memory that evolves across sessions without eroding earlier knowledge. Parametric memory compresses interactions into a fixed-size state decoded into a reusable low-rank adapter, avoiding growing prompts and per-query retrieval. Yet coordinate-wise recurrent updates couple retention with overwriting, so new or noisy sessions interfere with competing preferences. We introduce MemDelta, a recurrent parametric memory framework built on selective delta-rule consolidation that decouples what to revise from how strongly to write. At each session, MemDelta first app...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（retrieval, agents, memory）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-20</p>]]></description>
+    </item>
+    <item>
+      <title>ANCHOR Your Data: Grounded Synthetic Supervision with Unique Support for End-to-End Retrieval-Augmented Generation</title>
+      <link>https://arxiv.org/abs/2612.32148v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.32148v1</guid>
+      <pubDate>Tue, 22 Dec 2026 04:04:54 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Synthetic training data for retrieval-augmented generation (RAG) is usually accepted once the passage it was written from answers the generated question, and nothing checks whether that passage&#x27;s neighbors in the corpus answer it just as well. When they do, the retriever is pushed to separate passages that are equally relevant, and the generator can learn to answer from plausibility instead of evidence, a failure that surfaces only once it meets the near misses a real retriever returns. We introduce ANCHOR, which instead makes unique support the acceptance criterion, requiring that an answe...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 2 个工程关键词（rag, retrieval）</p>
+<p><strong>评分：</strong>2/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-19</p>]]></description>
+    </item>
+    <item>
+      <title>Causality-Guided Proactive Research Agents for Personalized Medication Recommendation</title>
+      <link>https://arxiv.org/abs/2612.32030v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.32030v1</guid>
+      <pubDate>Tue, 22 Dec 2026 04:04:53 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Medication recommendation aims to support accurate, safe, and personalized prescribing from electronic health records (EHRs). Existing retrieval-augmented methods retrieve external evidence based on semantic relevance rather than its utility for medication decisions. As a result, clinically relevant evidence is often insufficient to distinguish among competing medications or resolve patient-specific uncertainty, limiting personalized decision-making. We therefore reformulate the task as a proactive deep-research process and propose MedDR, which plans patient-specific research objectives, it...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 2 个工程关键词（retrieval, agents）</p>
+<p><strong>评分：</strong>2/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-19</p>]]></description>
+    </item>
+    <item>
+      <title>Upload your agent logs to accelerate open-source LLM research</title>
+      <link>https://commontraces.org/</link>
+      <guid isPermaLink="true">https://commontraces.org/</guid>
+      <pubDate>Tue, 22 Dec 2026 04:04:52 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Article URL: https://commontraces.org/ Comments URL: https://news.ycombinator.com/item?id=50996047 Points: 535 # Comments: 68</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 1 个工程关键词（agent）</p>
+<p><strong>评分：</strong>1/10 ｜ <strong>来源：</strong>Hacker News (RAG &amp; Agent) ｜ <strong>原文发布：</strong>2026-12-21</p>]]></description>
+    </item>
     <item>
       <title>KNIT: Recovering the Passage That Top-k Truncation Cuts</title>
       <link>https://arxiv.org/abs/2612.30020v1</link>
