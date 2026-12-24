@@ -5,7 +5,57 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 23 Dec 2026 03:32:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 03:36:37 GMT</lastBuildDate>
+    <item>
+      <title>MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters</title>
+      <link>https://arxiv.org/abs/2612.37124v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.37124v1</guid>
+      <pubDate>Thu, 24 Dec 2026 03:36:37 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Agentic retrieval-augmented generation (RAG) often assigns retrieval, reranking, and search planning to separate models. We ask how far these stages can specialize through their inputs and computational depth while sharing one set of weights. In multi-hop search, the agent&#x27;s current query often names the entity that connects a passage to the original question. On identical candidate sets from later hops in MuSiQue, a 12-layer reranker given both the question and the query outperforms a 32-layer reranker given the question alone (54.0% vs. 50.0% recall@10 on previously uncited evidence). Mas...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 4 个工程关键词（rag, retrieval, reranker, agent）</p>
+<p><strong>评分：</strong>4/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-22</p>]]></description>
+    </item>
+    <item>
+      <title>Memory as Program: Should Agents Run Their Experience Instead of Rereading It?</title>
+      <link>https://arxiv.org/abs/2612.38570v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.38570v1</guid>
+      <pubDate>Thu, 24 Dec 2026 03:36:36 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Memory allows LLM agents to carry experience from past interactions into new situations, where earlier successes and failures can inform their decisions. Yet many systems supply retrieved memories as context, leaving their influence on action selection to the model&#x27;s interpretation. Memory used this way remains advisory, suggesting what to do without explicitly determining action admissibility or candidate values. We introduce Memory as Program (MemAP), a framework that expresses an agent&#x27;s control policy through executable programs configured by accumulated experience. MemAP exposes memory...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（agent, agents, memory）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-23</p>]]></description>
+    </item>
+    <item>
+      <title>Mapper-Based Chunking for Retrieval-Augmented Generation: A Topological Approach to Text Segmentation</title>
+      <link>https://arxiv.org/abs/2612.37936v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.37936v1</guid>
+      <pubDate>Thu, 24 Dec 2026 03:36:35 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>This work evaluates the Mapper algorithm from Topological Data Analysis (TDA) as a text segmentation strategy for Retrieval-Augmented Generation (RAG) over Spanish-language documents that lack explicit structure. Fixed-size chunking, the predominant technique in frameworks such as LangChain, is agnostic to semantic content. We built retrieval units from the Mapper graph of sentence embeddings produced by the open-source multilingual-e5-large model, using three strategies ($M_1$, $M_2$, $M_4$), and compared them with fixed-size and semantic baselines on a corpus of 1733 sentences and 320 tes...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（rag, retrieval, langchain）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-22</p>]]></description>
+    </item>
+    <item>
+      <title>Agentic Sentinel: A Digital Immunity Framework for Detecting and Correcting Intent Drift in LLM Agents</title>
+      <link>https://arxiv.org/abs/2612.38804v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.38804v1</guid>
+      <pubDate>Thu, 24 Dec 2026 03:36:34 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>An agent powered by a large language model (LLM) can stay within its permissions and still pursue the wrong objective. Tool rules determine what the agent may do; the users goal determines which actions belong in the task. We call a departure from that goal intent drift. Agentic Sentinel is a digital immunity framework for detecting and correcting drift during execution. The orchestrator supplies the task goal and constraints. Sentinel checks the request and proposed tool calls against that specification, which need not prescribe a single sequence of actions. It monitors tool entropy, inten...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 2 个工程关键词（agent, agents）</p>
+<p><strong>评分：</strong>2/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-23</p>]]></description>
+    </item>
+    <item>
+      <title>Datasette Edit (Datasette Advent Day 23)</title>
+      <link>https://simonwillison.net/2026/Dec/23/datasette-edit/</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/23/datasette-edit/</guid>
+      <pubDate>Thu, 24 Dec 2026 03:36:33 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Datasette Edit (Datasette Advent Day 23) Datasette Edit (at edit.datasette.io) provides a new way to use Datasette that&#x27;s designed to help create, modify, and clean SQLite database files. Datasette Edit evolved from Datasette Lite - Datasette in your browser using WebAssembly and Pyodide - but with the new goal of supporting private file manipulation using editing tools that run entirely in your browser. Datasette Edit can optionally provide AI-powered exploration and cleaning operations, using a Datasette Agent backend that runs against your existing OpenRouter account. Tags: projects, you...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 1 个工程关键词（agent）</p>
+<p><strong>评分：</strong>1/10 ｜ <strong>来源：</strong>Simon Willison ｜ <strong>原文发布：</strong>2026-12-23</p>]]></description>
+    </item>
     <item>
       <title>A Hippocampus-Inspired Node Index for Biomedical RAG: What Helped and What Did Not on a Small, Lexically Strong Benchmark</title>
       <link>https://arxiv.org/abs/2612.34231v1</link>
@@ -475,36 +525,6 @@
       <description><![CDATA[<p>提出 120 个巴西葡萄牙语 Web 智能体任务基准，围绕能力隔离、评测可验证性、评分器可靠性和环境可复现性四项要求构建；数值答案采用不含 LLM 判官的类型化确定性评分器，在 300 条人工审核样本上达成 99.0% 一致率。</p>
 <p><strong>为什么值得看：</strong>直接对应智能体评测与可观测性环节，其确定性评分与人工审核一致率数据在同批评测类候选中证据最扎实，明显优于仅提出新任务或数据集的条目。</p>
 <p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent</p>]]></description>
-    </item>
-    <item>
-      <title>在 Datasette 中运行 Qwen 等本地 LLM 分析数据并构建应用</title>
-      <link>https://simonwillison.net/2026/Dec/9/running-local-llms/</link>
-      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/9/running-local-llms/</guid>
-      <pubDate>Wed, 09 Dec 2026 23:56:27 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>介绍新插件 datasette-llama-server，通过 llama.cpp 的 llama-server 子进程提供本地模型，经 Datasette Agent 调用；演示 Qwen 3.5 4B 与 Qwen 4 35B-A3B 进行数据探索、问答并构建自定义仪表盘，可完全离线运行。</p>
-<p><strong>为什么值得看：</strong>对应工具调用与本地推理部署环节，给出具体插件名与模型规格可复现；但偏单机 Demo、缺少评测数据，弱于有实验依据的评测与检索候选。</p>
-<p><strong>评分：</strong>6/10 ｜ <strong>来源：</strong>Simon Willison</p>]]></description>
-    </item>
-    <item>
-      <title>DP-RAG：RAG 文档供应链的双库投毒攻击</title>
-      <link>https://arxiv.org/abs/2612.15364v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.15364v1</guid>
-      <pubDate>Wed, 09 Dec 2026 17:44:29 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>指出 RAG 文档供应链的安全漏洞，提出可复现框架 DP-RAG，通过维护并行的干净与投毒向量库，在黑盒条件下系统性隔离供应链投毒影响，批评现有研究依赖二元指标或不现实权限假设。摘要截断，未见具体攻击成功率数据。</p>
-<p><strong>为什么值得看：</strong>直接对应 RAG 检索管道的安全与线上监控环节，双库对照是清晰的实验设计；虽有可复现框架但摘要缺具体指标，故略低于有量化数据的评测类候选。</p>
-<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>arXiv RAG</p>]]></description>
-    </item>
-    <item>
-      <title>SpreadRAG：以证据分散度作为多证据检索的难度轴</title>
-      <link>https://arxiv.org/abs/2612.14861v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.14861v1</guid>
-      <pubDate>Wed, 09 Dec 2026 12:07:57 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>指出单向量稠密检索器在所需证据分散于嵌入空间不同区域时难以在 top-K 预算内召回互补段落，提出用证据分散度（包住金标段落嵌入的球面最小角半径）量化难度，并发现跨多跳基准 Recall@K 随分散度上升而下降；同时指出现有基准高分散场景覆盖稀疏。</p>
-<p><strong>为什么值得看：</strong>直接量化了稠密检索在多跳场景失效的根本原因并给出可计算的难度指标，对检索策略与基准设计均有直接工程价值，实验结论清晰度在本批检索类候选中领先。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv RAG</p>]]></description>
     </item>
   </channel>
 </rss>
