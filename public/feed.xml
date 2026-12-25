@@ -5,7 +5,47 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Thu, 24 Dec 2026 03:36:37 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 03:18:42 GMT</lastBuildDate>
+    <item>
+      <title>Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory</title>
+      <link>https://arxiv.org/abs/2612.40671v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.40671v1</guid>
+      <pubDate>Fri, 25 Dec 2026 03:18:42 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>As large language model (LLM) agents increasingly undertake long-horizon tasks, their ability to accumulate and reuse executable experience across sessions becomes crucial for sustained task performance. Existing memory mechanisms often retain experience as textual records, leaving agents to reconstruct executable procedures for subsequent tasks. Although executable skill libraries enable direct reuse, previously acquired skills may depend on contextual information that is unavailable in new sessions. Moreover, successful execution in one context does not guarantee that a skill should be re...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（agent, agents, memory）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-24</p>]]></description>
+    </item>
+    <item>
+      <title>Scout: Knowledge-Grounded, Telemetry-Gated Multi-Agent Bug Finding for a Production DBMS</title>
+      <link>https://arxiv.org/abs/2612.40654v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.40654v1</guid>
+      <pubDate>Fri, 25 Dec 2026 03:18:41 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Large database management systems accumulate faults across query optimization, execution, storage, recovery, and cloud-service boundaries. Synthetic testing provides executable oracles, while production telemetry shows customer exposure, but neither alone connects a suspicious implementation path to a reproducible, prioritized, independently reviewed engineering change. We present Regression Scout, a deployed workflow combining feature-specific telemetry ontologies, code knowledge graphs, incident and retrospective knowledge, parallel bug-hunting agents, independent tester agents, isolated...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（agent, agents, multi-agent）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-24</p>]]></description>
+    </item>
+    <item>
+      <title>Causal Hypergraph Memory for Self-Evolving Multimodal Multilingual Agentic RAG</title>
+      <link>https://arxiv.org/abs/2612.39079v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.39079v1</guid>
+      <pubDate>Fri, 25 Dec 2026 03:18:40 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Multimodal multilingual Retrieval-Augmented Generation (MMRAG) seeks to retrieve relevant information across diverse modalities and languages. Most existing approaches rely on pairwise similarity and static memories, limiting their ability to capture higher-order relationships and adapt to evolving knowledge, especially for low-resource languages. To address these issues, we propose RMMMCHM, a causal hypergraph memory framework for self-evolving multimodal MMRAG. RM$^3$CHM captures higher-order relationships across entities, modalities, and languages. Experimental evaluation shows that RMMM...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（rag, retrieval, memory）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-23</p>]]></description>
+    </item>
+    <item>
+      <title>DocLayout-MM-RAG Bench: A Provenance-Linked Benchmark for Document-Structure Representation, Supporting-Evidence Retrieval, and Answer Generation</title>
+      <link>https://arxiv.org/abs/2612.38955v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.38955v1</guid>
+      <pubDate>Fri, 25 Dec 2026 03:18:39 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Purpose: We present DocLayout-MM-RAG Bench, a provenance-linked benchmark for evaluating retrieval-augmented generation (RAG) over visually structured documents across document-structure representation, supporting-evidence retrieval, and answer generation. Methods: The benchmark contains 80 reports and 1,559 evidence-linked question-answer instances. Six layout systems are evaluated against a human-refined reference representation, retrieval is assessed across lexical, dense, structure-aware, multimodal, and page-image approaches, and selected retrieval outputs are evaluated under controlle...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（rag, retrieval, benchmark）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-23</p>]]></description>
+    </item>
     <item>
       <title>MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters</title>
       <link>https://arxiv.org/abs/2612.37124v1</link>
@@ -465,66 +505,6 @@
       <description><![CDATA[<p>指出仅用泄露率无法区分 agent 是给出了更粗粒度的信息版本还是直接隐瞒；研究用第二个模型对 agent 外发消息做 redaction 审查，在 182 个 ConVerse 案例上对比 8 种防御配置，发现按其评分规则攻击成功率最低的配置中，有一半「成功防御」实为直接隐瞒。</p>
 <p><strong>为什么值得看：</strong>对应智能体工程的「安全执行与消息外发监控」环节，给出了 8 种防御配置的对比实验和评分陷阱警示，评测思路扎实，但场景偏隐私防御而非 RAG 主链路，故给 7 分而非 8 分。</p>
 <p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-11</p>]]></description>
-    </item>
-    <item>
-      <title>LangChain 1.6.0 发布：新增原生工具搜索模式</title>
-      <link>https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0</link>
-      <guid isPermaLink="true">https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0</guid>
-      <pubDate>Thu, 10 Dec 2026 21:20:08 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>新增多项工具搜索能力：原生 tool search 模式、ToolSearchMiddleware 按用户搜索工具、embedding retriever 用于工具检索、search-only 与 dispatch loading，以及客户端工具搜索中间件。这是一套面向大规模工具集的检索式工具选择方案。</p>
-<p><strong>为什么值得看：</strong>工具检索/搜索是 Agent 工具调用规模化的关键工程机制，且涉及检索器设计，高度契合关注点。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>LangChain Releases</p>]]></description>
-    </item>
-    <item>
-      <title>AgentOpt v0.2：面向 LLM Agent 系统的多目标客户端优化</title>
-      <link>https://arxiv.org/abs/2612.17228v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.17228v1</guid>
-      <pubDate>Thu, 10 Dec 2026 18:12:47 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>框架无关的软件包，用于评估与选择 LLM agent 配置，追踪模型用量、成本与延迟；v0.2 在 v0.1 单目标搜索基础上新增任务质量与部署成本的 Pareto 推荐，核心算法为 Cost-Coupled G（搜索）。</p>
-<p><strong>为什么值得看：</strong>直接针对多智能体/多角色配置的成本-质量权衡与可观测性，具备工程落地价值。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent</p>]]></description>
-    </item>
-    <item>
-      <title>ASSAY：在 Agent 失败处测试 Harness 编辑</title>
-      <link>https://arxiv.org/abs/2612.17171v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.17171v1</guid>
-      <pubDate>Thu, 10 Dec 2026 17:37:56 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>针对自动 harness 演化中轨迹结果既无法定位失败步骤、也无法验证编辑有效的缺陷，提出 ASSAY，将每个候选编辑视为对结果的假设并进行检验，用于改进围绕冻结模型的提示、工具、记忆与控制逻辑。</p>
-<p><strong>为什么值得看：</strong>涉及 Agent 评测归因与 harness 迭代验证方法，契合错误归因与可观测性关注点。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent</p>]]></description>
-    </item>
-    <item>
-      <title>RoMem：面向多智能体系统的角色自有记忆与协作轨迹</title>
-      <link>https://arxiv.org/abs/2612.17124v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.17124v1</guid>
-      <pubDate>Thu, 10 Dec 2026 17:09:35 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>指出多智能体协作经验由 agent 自有的结构化记录构成，这些记录通过通信、交接、反馈与依赖相连，与任务级/episode 级历史组织方式存在结构性错配，提出对齐该结构的角色自有记忆框架 RoMem。</p>
-<p><strong>为什么值得看：</strong>直接针对多智能体记忆系统的设计错配问题，契合记忆与协作机制关注点。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent</p>]]></description>
-    </item>
-    <item>
-      <title>Search-Engine Bench：编码智能体能否构建搜索引擎</title>
-      <link>https://arxiv.org/abs/2612.16984v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.16984v1</guid>
-      <pubDate>Thu, 10 Dec 2026 15:59:56 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>提出首个评估编码智能体搜索引擎开发与优化能力的 benchmark，包含 47 个覆盖现代搜索栈的真实任务，涉及搜索管线构建优化、骨干模型训练与 RAG 系统开发，并将交互式开发与隔离评估分离。</p>
-<p><strong>为什么值得看：</strong>首个面向编码智能体构建搜索/RAG 系统的基准，任务设计对检索工程有直接参考。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv RAG</p>]]></description>
-    </item>
-    <item>
-      <title>EvidenceQuest：可复现 Web 智能体评测的确定性分级基准</title>
-      <link>https://arxiv.org/abs/2612.16826v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.16826v1</guid>
-      <pubDate>Thu, 10 Dec 2026 14:25:45 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>提出 120 个巴西葡萄牙语 Web 智能体任务基准，围绕能力隔离、评测可验证性、评分器可靠性和环境可复现性四项要求构建；数值答案采用不含 LLM 判官的类型化确定性评分器，在 300 条人工审核样本上达成 99.0% 一致率。</p>
-<p><strong>为什么值得看：</strong>直接对应智能体评测与可观测性环节，其确定性评分与人工审核一致率数据在同批评测类候选中证据最扎实，明显优于仅提出新任务或数据集的条目。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent</p>]]></description>
     </item>
   </channel>
 </rss>
