@@ -5,7 +5,47 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 25 Dec 2026 03:18:42 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 03:16:16 GMT</lastBuildDate>
+    <item>
+      <title>RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents</title>
+      <link>https://arxiv.org/abs/2612.41368v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41368v1</guid>
+      <pubDate>Sat, 26 Dec 2026 03:16:16 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate $\to$ Analyze $\to$ Evo...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 4 个工程关键词（agent, agents, memory, context engineering）</p>
+<p><strong>评分：</strong>4/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-24</p>]]></description>
+    </item>
+    <item>
+      <title>Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure</title>
+      <link>https://arxiv.org/abs/2612.41435v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41435v1</guid>
+      <pubDate>Sat, 26 Dec 2026 03:16:15 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large language models can now prove research-level theorems, but one agent covers only a short part of such a line: its judgment degrades over a long session, and its work ends with the session. Here we present Ramulus, a multi-agent system for sustained research. Ramulus keeps each line of research in a tree of claims that an ordinary program maintains, so the research continues from one agent to th...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（agent, agents, multi-agent）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-24</p>]]></description>
+    </item>
+    <item>
+      <title>TailNLG: A Multilingual Benchmark Addressing Verbalization of Long-Tail Entities</title>
+      <link>https://arxiv.org/abs/2612.40836v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.40836v1</guid>
+      <pubDate>Sat, 26 Dec 2026 03:16:14 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Automatic verbalization of structured knowledge is a key task for making knowledge graphs accessible to non-expert users and supporting Retrieval-Augmented Generation systems. Although recent advances in Data-to-Text generation have improved multilingual coverage, little attention has been paid to potential biases in the verbalization of rare entities, frequently known as long-tail entities. In this work, we present the first systematic study of long-tail entities in Data-to-Text generation. We introduce TailNLG, a new multilingual benchmark in English, Italian, and Spanish, built from Wiki...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 2 个工程关键词（retrieval, benchmark）</p>
+<p><strong>评分：</strong>2/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-24</p>]]></description>
+    </item>
+    <item>
+      <title>DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support</title>
+      <link>https://arxiv.org/abs/2612.41344v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.41344v1</guid>
+      <pubDate>Sat, 26 Dec 2026 03:16:13 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Informal caregivers of persons with Alzheimer&#x27;s disease and related dementias often need timely, practical, and emotionally supportive guidance, yet existing large language model (LLM) evaluations for healthcare primarily emphasize clinical correctness, retrieval faithfulness, or general text quality. These criteria are necessary but insufficient for dementia caregiver support, where a response may be factually accurate while still being too abstract, emotionally insensitive, difficult to understand, or unrealistic for home-based care. We introduce DemenCare, a caregiver-centric evaluation...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 1 个工程关键词（retrieval）</p>
+<p><strong>评分：</strong>1/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-24</p>]]></description>
+    </item>
     <item>
       <title>Lambda Meta Genesis: A Self-Programming Agent Framework with Scoped Procedural Memory</title>
       <link>https://arxiv.org/abs/2612.40671v1</link>
