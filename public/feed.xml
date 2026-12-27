@@ -5,7 +5,37 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 03:16:16 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 02:44:28 GMT</lastBuildDate>
+    <item>
+      <title>langchain-core==1.9.7</title>
+      <link>https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.7</link>
+      <guid isPermaLink="true">https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.7</guid>
+      <pubDate>Sun, 27 Dec 2026 02:44:28 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Changes since langchain-core==1.9.6 release(core): 1.9.7 (#42663) fix(core): default to empty properties in BaseTool.args (#39916) chore(core): add OverRide annotations (#42582) chore(core): bump mypy to 2.5 (#42538)</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 1 个工程关键词（langchain）</p>
+<p><strong>评分：</strong>1/10 ｜ <strong>来源：</strong>LangChain Releases ｜ <strong>原文发布：</strong>2026-12-26</p>]]></description>
+    </item>
+    <item>
+      <title>Bash is the only tool a coding agent needs</title>
+      <link>https://ytimesy.com/blog/bash-only</link>
+      <guid isPermaLink="true">https://ytimesy.com/blog/bash-only</guid>
+      <pubDate>Sun, 27 Dec 2026 02:44:27 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Article URL: https://ytimesy.com/blog/bash-only Comments URL: https://news.ycombinator.com/item?id=51055600 Points: 114 # Comments: 114</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 1 个工程关键词（agent）</p>
+<p><strong>评分：</strong>1/10 ｜ <strong>来源：</strong>Hacker News (RAG &amp; Agent) ｜ <strong>原文发布：</strong>2026-12-26</p>]]></description>
+    </item>
+    <item>
+      <title>How Google builds a data center supply chain AI platform with ADK and MCP</title>
+      <link>https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/</link>
+      <guid isPermaLink="true">https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/</guid>
+      <pubDate>Sun, 27 Dec 2026 02:44:26 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Article URL: https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/ Comments URL: https://news.ycombinator.com/item?id=51051727 Points: 80 # Comments: 9</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 1 个工程关键词（mcp）</p>
+<p><strong>评分：</strong>1/10 ｜ <strong>来源：</strong>Hacker News (RAG &amp; Agent) ｜ <strong>原文发布：</strong>2026-12-25</p>]]></description>
+    </item>
     <item>
       <title>RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents</title>
       <link>https://arxiv.org/abs/2612.41368v1</link>
