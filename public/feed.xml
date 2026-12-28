@@ -5,7 +5,17 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sun, 27 Dec 2026 02:44:28 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 03:07:25 GMT</lastBuildDate>
+    <item>
+      <title>You Can't Force People to Fix Things: An Interview with Colin Percival</title>
+      <link>https://simonwillison.net/2026/Dec/27/hn-51072289/</link>
+      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/27/hn-51072289/</guid>
+      <pubDate>Mon, 28 Dec 2026 03:07:25 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>My comment on You Can&#x27;t Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down. It used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it down later on. Now, telling an agent to &quot;restructure that method into a new class, then update the tests and docs and all points that use it&quot; is a prompt, it can run as a side quest and I can review the resu...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 2 个工程关键词（agent, agents）</p>
+<p><strong>评分：</strong>2/10 ｜ <strong>来源：</strong>Simon Willison ｜ <strong>原文发布：</strong>2026-12-27</p>]]></description>
+    </item>
     <item>
       <title>langchain-core==1.9.7</title>
       <link>https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.7</link>
