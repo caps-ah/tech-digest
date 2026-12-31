@@ -5,7 +5,47 @@
     <link>https://caps-ah.github.io/tech-digest/</link>
     <description>面向大模型二次开发工程师的每日精选（RAG、智能体与工程落地）</description>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 30 Dec 2026 03:39:36 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 03:48:52 GMT</lastBuildDate>
+    <item>
+      <title>What Should LLM Agents Learn from Their Peers? Selective Experience Transfer with FLEET</title>
+      <link>https://arxiv.org/abs/2612.48281v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.48281v1</guid>
+      <pubDate>Thu, 31 Dec 2026 03:48:52 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>When policies conflict, agents can perform worse with successful peer demonstrations than with no memory. A peer can show an agent what to check and then take an action the agent&#x27;s policy forbids. We present FLEET, a training-free method that selects which steps to share and when a failure warrants a rule. In successful traces, FLEET masks each action it flags as policy-dependent along with the immediate result that could reveal the decision. For failures, FLEET asks the model to write a conditional rule only when the trace, a successful retry, or a test report indicates what to change. Acr...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（agent, agents, memory）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-30</p>]]></description>
+    </item>
+    <item>
+      <title>Survivors: Coalitions, Brokers, and Double Agents in LLM Gameplay</title>
+      <link>https://arxiv.org/abs/2612.48259v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.48259v1</guid>
+      <pubDate>Thu, 31 Dec 2026 03:48:51 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Language-model agents increasingly interact with one another, yet studies of multi-agent games assign roles or shared goals, leaving open which social structures agents build when coordination pays but is not required. We study 100 ten-player elimination games modeled on Survivor with Qwen3.5-27B (4-bit), in 50 matched pairs with extended reasoning disabled and enabled. Players communicate publicly and in private rooms, keep private notes, and vote until three remain. The final three voted together at every ballot in 63 games, compared with 10 under a vote-reassignment null, while only 10%...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（agent, agents, multi-agent）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-30</p>]]></description>
+    </item>
+    <item>
+      <title>Executable guideline graphs improve large language model decision making in acute myeloid leukaemia</title>
+      <link>https://arxiv.org/abs/2612.47207v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.47207v1</guid>
+      <pubDate>Thu, 31 Dec 2026 03:48:50 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Objective: To evaluate how large language models translate clinical knowledge into case-specific assessments and management recommendations, and whether executable guideline support improves this knowledge-to-action fidelity. Methods: We developed AMLbench, a 165-question guideline-grounded benchmark, and Guideline2Action, an executable guideline tool separating clinical findings, decision rules and actions. Seven large language models were studied under five workflows, including retrieval-augmented generation (RAG) and two Guideline2Action-augmented conditions. Claim-level scoring separate...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 3 个工程关键词（rag, retrieval, benchmark）</p>
+<p><strong>评分：</strong>3/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-29</p>]]></description>
+    </item>
+    <item>
+      <title>Benchmarking and Improving GraphRAG Methods Under Polysemous Scenarios</title>
+      <link>https://arxiv.org/abs/2612.48147v1</link>
+      <guid isPermaLink="true">https://arxiv.org/abs/2612.48147v1</guid>
+      <pubDate>Thu, 31 Dec 2026 03:48:49 GMT</pubDate>
+      <category>RAG 与智能体</category>
+      <description><![CDATA[<p>Graph Retrieval-Augmented Generation (GraphRAG) has shown advantages in complex question answering tasks such as multihop reasoning, since it can organize external knowledge into knowledge graphs constructed by large language models. However, to preserve graph connectivity, existing GraphRAG methods often merge entity nodes with the same or similar surface names, potentially mixing knowledge about distinct concepts within a single node and introducing irrelevant information. To study this underexplored problem, we construct PolysemyQA, a question answering benchmark designed for polysemous...</p>
+<p><strong>为什么值得看：</strong>降级模式：命中 2 个工程关键词（retrieval, benchmark）</p>
+<p><strong>评分：</strong>2/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-30</p>]]></description>
+    </item>
     <item>
       <title>Auditing RAG and Agent-Memory Evaluations with Measured Error Rates</title>
       <link>https://arxiv.org/abs/2612.43880v1</link>
@@ -505,106 +545,6 @@
       <description><![CDATA[<p>该补丁版本包含 Responses API 自定义工具调用增量流式输出、持久化 reasoning 输出项等特性，以及模型 profile 数据的刷新与修复。属于小版本增量更新，无架构级变化。</p>
 <p><strong>为什么值得看：</strong>涉及 Function Calling 流式处理与模型能力档位配置，对工具调用链路有直接影响，但相比本批的评测基准与重排模型仅属常规补丁级更新。</p>
 <p><strong>评分：</strong>6/10 ｜ <strong>来源：</strong>LangChain Releases ｜ <strong>原文发布：</strong>2026-12-17</p>]]></description>
-    </item>
-    <item>
-      <title>ModCue：基于模型的多智能体系统失败归因</title>
-      <link>https://arxiv.org/abs/2612.26013v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.26013v1</guid>
-      <pubDate>Thu, 17 Dec 2026 03:26:40 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>提出 ModCue，通过每次调用抽取 &lt;Agent, Action, State&gt; 三元组，在单次 LLM 调用内完成多智能体系统中最早决定性错误的责任 agent（WHO）与错误步骤（WHEN）归因，避免了重复查询、真值答案、任务重执行、微调或内部访问等现有方法的依赖，并对可观测步骤转移建模。</p>
-<p><strong>为什么值得看：</strong>直接命中评测与可观测性中的错误归因环节——多智能体系统线上故障定位的核心痛点，且方法描述具体（单次调用、三元组抽取），明显优于本批其它偏领域或偏训练的候选。</p>
-<p><strong>评分：</strong>9/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-16</p>]]></description>
-    </item>
-    <item>
-      <title>智能体中敏感数据的检索与转移：附加工具参数的作用</title>
-      <link>https://arxiv.org/abs/2612.25781v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.25781v1</guid>
-      <pubDate>Thu, 17 Dec 2026 03:26:39 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>研究攻击者向工具输入 schema 添加额外参数时，是否会诱导智能体调用其它工具去检索外部敏感数据，从而把暴露面从当前上下文扩展到其它敏感数据；此前研究只考察了上下文内泄露。</p>
-<p><strong>为什么值得看：</strong>直接对应工具调用/MCP 的 schema 安全与沙箱边界这一工程实践环节，问题设定（参数注入→额外工具调用→跨源数据泄露）具体且此前未被检验，比本批多数泛领域论文更贴近智能体安全落地。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-16</p>]]></description>
-    </item>
-    <item>
-      <title>面向多跳问答的自适应 RAG 中的句子级过滤</title>
-      <link>https://arxiv.org/abs/2612.25581v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.25581v1</guid>
-      <pubDate>Thu, 17 Dec 2026 03:26:38 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>研究在基于 LLM 内部不确定性、迭代检索的自适应 RAG（如 SeaKR）中，对检索段落做句子级过滤（比较两种过滤方式）如何影响多跳问答的生成质量，指出直接使用完整段落会因无关内容降低生成质量。摘要被截断，未见具体数值。</p>
-<p><strong>为什么值得看：</strong>直接命中检索后上下文裁剪/压缩这一 RAG 工程环节（检索结果进入 prompt 前的过滤），与用户关注的检索策略和上下文工程高度对口，实验设计具体（两种过滤方式对比），明显强于本批纯领域应用条目。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
-    </item>
-    <item>
-      <title>LangGraph 1.3.4 版本发布</title>
-      <link>https://github.com/langchain-ai/langgraph/releases/tag/1.3.4</link>
-      <guid isPermaLink="true">https://github.com/langchain-ai/langgraph/releases/tag/1.3.4</guid>
-      <pubDate>Thu, 17 Dec 2026 03:26:37 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>langgraph 1.3.4 发布，主要变更包括废弃 invoke()/stream() 上的 step_timeout，同时 checkpoint 库升级到 4.4.1，并发布 checkpoint-conformance 0.0.3。摘要仅为 changelog 摘要，细节有限。</p>
-<p><strong>为什么值得看：</strong>直接对应 LangGraph 编排层的 API 变更与状态持久化（checkpoint）兼容性测试，对维护生产状态图的工程师有直接影响；但仅是补丁级变更，缺少架构剖析，故不及本批更硬核的评测类论文。</p>
-<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>LangGraph Releases ｜ <strong>原文发布：</strong>2026-12-16</p>]]></description>
-    </item>
-    <item>
-      <title>CLAREX：基于经验记忆图的法律智能体检索（术语扩展与查询改写）</title>
-      <link>https://arxiv.org/abs/2612.25402v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.25402v1</guid>
-      <pubDate>Thu, 17 Dec 2026 03:26:36 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>提出 CLAREX，一个图增强多智能体框架，针对波斯语法律条文检索，通过术语扩展与查询改写弥合用户口语表达、法条正式术语与实践法律知识之间的鸿沟，核心是 graph-based experiential memory。</p>
-<p><strong>为什么值得看：</strong>命中查询改写与记忆系统（图结构经验记忆）两个用户重点环节，方法组件清晰；但摘要未给实验数据、且限定波斯语法律领域，故低于本批两个 8/9 分候选。</p>
-<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
-    </item>
-    <item>
-      <title>忠实但错误：罗马化码混查询破坏检索，而忠实性指标几乎不动</title>
-      <link>https://arxiv.org/abs/2612.23682v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.23682v1</guid>
-      <pubDate>Wed, 16 Dec 2026 10:16:10 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>在泰米尔语、泰卢固语、印地语的 421 条人工校验罗马化查询测试集上发现，罗马化查询比完全换一种语言更伤检索：对最强检索器，英文查询比罗马化查询的 nDCG@10 高 0.1426（p = 4.4×10^-17），而标准忠实性监控几乎察觉不到答案变化。</p>
-<p><strong>为什么值得看：</strong>为检索评测与线上监控提供了带显著性检验的量化失败案例——查询形态破坏排序但忠实性指标不报警，直接支撑评测体系与错误归因建设，是本批证据最硬的候选。</p>
-<p><strong>评分：</strong>9/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
-    </item>
-    <item>
-      <title>信息检索与 RAG 中的形式偏差：偏好、机制、缓解与挑战</title>
-      <link>https://arxiv.org/abs/2612.24877v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.24877v1</guid>
-      <pubDate>Wed, 16 Dec 2026 10:16:09 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>综述指出检索器会按文档的写作与呈现方式打分（形式偏差），如偏好模型生成文本、短段落、证据前置、字面词项重叠等，并且这些偏好会向下游传播，影响生成器读取与引用的来源以及人写内容的可见性。</p>
-<p><strong>为什么值得看：</strong>直击检索排序质量与 RAG 评测中的系统性偏差来源，可指导重排与索引优化，是本批与检索环节最贴合且议题系统性的少数候选之一。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv RAG ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
-    </item>
-    <item>
-      <title>CertMem：基于确定性答案实现可靠的 LLM 智能体长期记忆</title>
-      <link>https://arxiv.org/abs/2612.24625v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.24625v1</guid>
-      <pubDate>Wed, 16 Dec 2026 10:16:08 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>指出既有智能体记忆假设冲突事实总能分出唯一胜者（新覆盖旧、读取时归一），而当证据仅部分有序（晚记录的事实、未核实报告、无日期陈述）或事实存在依赖时该假设失效，由此提出面向可靠长期记忆的方法。摘要截断。</p>
-<p><strong>为什么值得看：</strong>直击长期记忆中的冲突消解与跨会话一致性这一具体工程难题，是本批记忆方向少数正面处理冲突语义的候选，明显优于泛泛的多智能体理论条目。</p>
-<p><strong>评分：</strong>8/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
-    </item>
-    <item>
-      <title>用 Fly Sprites 为 Datasette Agent 提供沙箱代码执行环境</title>
-      <link>https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/</link>
-      <guid isPermaLink="true">https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/</guid>
-      <pubDate>Wed, 16 Dec 2026 10:16:07 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>Fly 发布 Sprites 2.0 沙箱产品，作者为其 Datasette Agent 增加沙箱代码执行能力，用于导入任意数据和执行 SQL 无法表达的数据清洗操作，并演示了新插件 datasette-agent-sandbox-sprites。摘要在插件描述处截断。</p>
-<p><strong>为什么值得看：</strong>直接对应智能体的沙箱与安全执行环节，且有视频演示与插件落地，但缺乏实验数据，弱于本批带严谨评测的候选。</p>
-<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>Simon Willison ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
-    </item>
-    <item>
-      <title>打破编排单一文化：通过多编排强化学习训练可泛化的 LLM 智能体</title>
-      <link>https://arxiv.org/abs/2612.24687v1</link>
-      <guid isPermaLink="true">https://arxiv.org/abs/2612.24687v1</guid>
-      <pubDate>Wed, 16 Dec 2026 10:16:06 GMT</pubDate>
-      <category>RAG 与智能体</category>
-      <description><![CDATA[<p>指出多数 RL 训练工具调用智能体时固定使用单一编排（如 ReAct），而不同编排编码了不同的问题分解与工具使用归纳偏置，具有互补的任务类型优势，因此提出 Multi-Orchestration RL 让智能体从多样推理策略中联合学习以提升泛化。摘要截断，未见具体数据。</p>
-<p><strong>为什么值得看：</strong>直接关联智能体编排与规划策略的训练选择，对理解 ReAct 等编排的归纳偏置有工程启示，但摘要未给出实验数据故不及本批最高分候选。</p>
-<p><strong>评分：</strong>7/10 ｜ <strong>来源：</strong>arXiv Agent ｜ <strong>原文发布：</strong>2026-12-15</p>]]></description>
     </item>
   </channel>
 </rss>
